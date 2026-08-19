@@ -56,10 +56,10 @@
   /* ============================= LAYOUT ============================= */
   #app{ display:flex; min-height:100vh; }
   .sidebar{
-    width:232px; flex:none; background:var(--sidebar-bg); color:var(--sidebar-ink);
-    display:flex; flex-direction:column; padding:20px 14px; position:sticky; top:0; height:100vh;
+    width:224px; flex:none; background:var(--sidebar-bg); color:var(--sidebar-ink);
+    display:flex; flex-direction:column; padding:18px 12px; position:sticky; top:0; height:100vh; overflow-y:auto;
   }
-  .brand{ display:flex; align-items:center; gap:10px; padding:6px 10px 22px; }
+  .brand{ display:flex; align-items:center; gap:10px; padding:6px 10px 18px; }
   .brand-mark{
     width:30px;height:30px;border-radius:9px;flex:none;
     background:linear-gradient(155deg, var(--accent-strong), var(--accent));
@@ -70,10 +70,10 @@
   .brand-text b{ font-size:14.5px; letter-spacing:.01em; font-weight:700; color:#fff; }
   .brand-text span{ font-size:10.5px; color:var(--sidebar-ink-dim); letter-spacing:.04em; text-transform:uppercase; }
 
-  .nav{ display:flex; flex-direction:column; gap:2px; margin-top:4px; }
+  .nav{ display:flex; flex-direction:column; gap:1px; margin-top:2px; }
   .nav a{
-    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px;
-    color:var(--sidebar-ink-dim); text-decoration:none; font-size:13.5px; font-weight:500;
+    display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:8px;
+    color:var(--sidebar-ink-dim); text-decoration:none; font-size:13px; font-weight:500;
     cursor:pointer; transition:background .12s, color .12s;
   }
   .nav a:hover{ background:rgba(255,255,255,0.06); color:var(--sidebar-ink); }
@@ -83,10 +83,10 @@
     margin-left:auto; background:var(--critical); color:#fff; font-size:10.5px; font-weight:700;
     border-radius:20px; padding:1px 6px; min-width:16px; text-align:center; line-height:1.4;
   }
-  .sidebar-foot{ margin-top:auto; padding:10px; border-top:1px solid var(--sidebar-border); }
-  .sidebar-foot .biz{ font-size:12px; color:var(--sidebar-ink-dim); }
+  .sidebar-foot{ margin-top:auto; padding-top:10px; border-top:1px solid var(--sidebar-border); display:flex; flex-direction:column; gap:6px; }
+  .sidebar-foot .biz{ font-size:12px; color:var(--sidebar-ink-dim); padding:4px 10px 0;}
   .sidebar-foot .biz b{ display:block; color:var(--sidebar-ink); font-size:13px; font-weight:600; margin-bottom:2px; }
-  .reset-link{ background:none; border:none; color:var(--sidebar-ink-dim); font-size:11px; cursor:pointer; padding:6px 0 0; text-decoration:underline; text-underline-offset:2px; }
+  .reset-link{ background:none; border:none; color:var(--sidebar-ink-dim); font-size:11px; cursor:pointer; padding:6px 10px 0; text-align:left; text-decoration:underline; text-underline-offset:2px; }
   .reset-link:hover{ color:var(--sidebar-ink); }
 
   .main{ flex:1; min-width:0; display:flex; flex-direction:column; }
@@ -124,14 +124,14 @@
     box-shadow:var(--shadow);
   }
   .kpi{
-    padding:16px 18px; cursor:pointer; text-align:left; width:100%; display:flex; flex-direction:column; gap:6px;
+    padding:15px 17px; cursor:pointer; text-align:left; width:100%; display:flex; flex-direction:column; gap:6px;
     border:1px solid var(--border); background:var(--surface); border-radius:14px; box-shadow:var(--shadow);
     transition:border-color .12s, transform .08s;
   }
   .kpi:hover{ border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); transform:translateY(-1px); }
   .kpi:active{ transform:translateY(0); }
-  .kpi-label{ font-size:12px; color:var(--ink-muted); font-weight:600; display:flex; align-items:center; gap:6px; }
-  .kpi-value{ font-size:26px; font-weight:700; letter-spacing:-0.01em; }
+  .kpi-label{ font-size:11.5px; color:var(--ink-muted); font-weight:600; display:flex; align-items:center; gap:6px; }
+  .kpi-value{ font-size:23px; font-weight:700; letter-spacing:-0.01em; }
   .kpi-value.neg{ color:var(--critical); }
   .kpi-sub{ font-size:12px; color:var(--ink-muted); display:flex; align-items:center; gap:6px; }
   .kpi-sub .delta-up{ color:var(--success-text); font-weight:700; }
@@ -143,9 +143,13 @@
     font-size:9.5px; display:inline-flex; align-items:center; justify-content:center; cursor:help; flex:none;
   }
 
-  .section-title{ display:flex; align-items:baseline; justify-content:space-between; margin:34px 0 12px; }
+  .section-title{ display:flex; align-items:baseline; justify-content:space-between; margin:30px 0 12px; }
   .section-title h2{ font-size:15px; }
   .section-title .hint{ font-size:12px; color:var(--ink-muted); }
+  .block-title{ display:flex; align-items:baseline; gap:8px; margin:26px 0 12px; }
+  .block-title:first-child{ margin-top:0; }
+  .block-title h2{ font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-weight:700; }
+  .block-title .block-hint{ font-size:12px; color:var(--ink-muted); }
 
   .grid-charts{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .chart-card{ padding:18px 20px 14px; }
@@ -156,6 +160,37 @@
   .legend-item{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-2); }
   .legend-swatch{ width:9px;height:9px;border-radius:2.5px; flex:none; }
   .legend-line{ width:14px; height:2px; border-radius:2px; flex:none; }
+
+  /* ---- Период (переключатель) ---- */
+  .period-bar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .period-nav{ display:flex; align-items:center; gap:2px; border:1px solid var(--border); border-radius:10px; background:var(--surface); box-shadow:var(--shadow); }
+  .period-nav button{ appearance:none; border:none; background:transparent; color:var(--ink-2); width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:9px; font-size:15px; }
+  .period-nav button:hover:not(:disabled){ background:var(--surface-2); color:var(--ink); }
+  .period-nav button:disabled{ opacity:.3; cursor:not-allowed; }
+  .period-nav .period-label{ min-width:150px; text-align:center; font-size:13.5px; font-weight:700; padding:0 4px; }
+  .period-type{ display:flex; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow); }
+  .period-type button{ appearance:none; border:none; background:transparent; color:var(--ink-2); padding:7px 13px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .period-type button.active{ background:var(--accent); color:var(--accent-contrast); }
+  .period-type button:not(.active):hover{ background:var(--surface-2); }
+  .period-jump{ font-family:inherit; font-size:12.5px; padding:7px 10px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--ink); box-shadow:var(--shadow); }
+  .today-btn{ font-size:12.5px; }
+
+  /* ---- Отчёты P&L / ДДС ---- */
+  .stmt{ border:1px solid var(--border); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); padding:6px 22px; }
+  .stmt-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 0; border-bottom:1px solid var(--grid); cursor:pointer; }
+  .stmt-row:last-child{ border-bottom:none; }
+  .stmt-row:hover .stmt-label{ color:var(--accent-strong); }
+  .stmt-row .stmt-label{ font-size:13.5px; font-weight:600; transition:color .1s; }
+  .stmt-row .stmt-sub-label{ font-size:12.5px; color:var(--ink-muted); padding-left:16px; font-weight:500; }
+  .stmt-row.sub{ padding:8px 0; }
+  .stmt-row .stmt-value{ font-size:14.5px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .stmt-row.sub .stmt-value{ font-size:13px; font-weight:600; color:var(--ink-2); }
+  .stmt-row.subtotal{ background:var(--surface-2); margin:0 -22px; padding:12px 22px; border-radius:10px; border-bottom:none; }
+  .stmt-row.subtotal .stmt-label, .stmt-row.subtotal .stmt-value{ font-size:15.5px; }
+  .stmt-row.total{ margin:4px -22px 0; padding:16px 22px; border-radius:10px; background:var(--accent-soft); border-bottom:none; cursor:default; }
+  .stmt-row.total .stmt-label, .stmt-row.total .stmt-value{ font-size:18px; color:var(--accent-strong); }
+  .stmt-pct{ font-size:11.5px; color:var(--ink-muted); font-weight:600; margin-left:8px; }
+  .stmt-group{ margin:4px 0; }
 
   /* ============================= TABLES ============================= */
   table{ width:100%; border-collapse:collapse; font-size:13px; }
@@ -186,12 +221,15 @@
   /* ============================= FORMS ============================= */
   .field{ display:flex; flex-direction:column; gap:5px; }
   .field label{ font-size:12px; font-weight:600; color:var(--ink-2); }
+  .field-hint{ font-size:11.5px; color:var(--ink-muted); }
   .field input, .field select, .field textarea{
     font-family:inherit; font-size:13.5px; padding:9px 11px; border-radius:9px; border:1px solid var(--border);
     background:var(--surface); color:var(--ink); outline:none; width:100%;
   }
   .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
   .field textarea{ resize:vertical; min-height:64px; }
+  .checkline{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer; padding:4px 0; }
+  .checkline input{ width:16px; height:16px; }
   .seg{ display:flex; border:1px solid var(--border); border-radius:9px; overflow:hidden; }
   .seg button{ flex:1; border:none; background:var(--surface); color:var(--ink-2); padding:9px; font-size:13px; font-weight:600; cursor:pointer; }
   .seg button.active.in{ background:color-mix(in srgb, var(--good) 16%, var(--surface)); color:var(--success-text); }
@@ -201,12 +239,13 @@
   .tabs{ display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:16px; }
   .tab{ padding:9px 4px; margin-right:18px; font-size:13.5px; font-weight:600; color:var(--ink-muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
   .tab.active{ color:var(--ink); border-color:var(--accent); }
+  .subform-box{ border:1px dashed var(--border); border-radius:10px; padding:12px; margin-top:4px; background:var(--surface-2); }
 
   /* ============================= MODAL / DRAWER ============================= */
   .overlay{ position:fixed; inset:0; background:rgba(10,9,6,0.42); backdrop-filter:blur(2px); z-index:90; opacity:0; pointer-events:none; transition:opacity .16s; }
   .overlay.open{ opacity:1; pointer-events:auto; }
   .modal{
-    position:fixed; top:50%; left:50%; transform:translate(-50%,-46%); width:560px; max-width:92vw; max-height:86vh;
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-46%); width:560px; max-width:92vw; max-height:88vh;
     background:var(--surface); border-radius:16px; border:1px solid var(--border); box-shadow:0 30px 80px -20px rgba(0,0,0,0.45);
     z-index:91; opacity:0; pointer-events:none; transition:opacity .16s, transform .16s; display:flex; flex-direction:column;
   }
@@ -220,7 +259,7 @@
   .drawer{
     position:fixed; top:0; right:0; height:100vh; width:480px; max-width:92vw; background:var(--surface);
     border-left:1px solid var(--border); box-shadow:-24px 0 60px -20px rgba(0,0,0,0.35); z-index:91;
-    transform:translateX(100%); transition:transform .18s ease; display:flex; flex-direction:column; z-index:91;
+    transform:translateX(100%); transition:transform .18s ease; display:flex; flex-direction:column;
   }
   .drawer.open{ transform:translateX(0); }
   .drawer-head{ padding:18px 20px 12px; border-bottom:1px solid var(--border); }
@@ -304,10 +343,18 @@
 "use strict";
 /* =====================================================================
    KOSMOLIK FINANCE — MVP
-   Финансовый дашборд собственника бизнеса.
-   Все суммы, P&L и итоги считает обычный JS-код (см. секцию CALCULATIONS).
-   AI-поле только предлагает черновик операции — ничего не сохраняется
-   без явного подтверждения пользователем (см. секцию AI PARSER).
+   Управленческий финансовый учёт: ДДС (движение денег) и P&L (прибыль)
+   разделены и считаются из разных фактов:
+     — Операции  = факт движения денег (ДДС), в дату, когда деньги реально
+                   пришли/ушли.
+     — Продажи   = факт передачи товара клиенту (P&L-выручка), в дату
+                   отгрузки — независимо от того, когда и как оплачено.
+     — Товары    = остаток и средняя себестоимость; себестоимость
+                   проданного считается автоматически при продаже и
+                   попадает в P&L только по факту продажи, а не в момент
+                   оплаты поставщику.
+   Всё, что можно посчитать кодом — считается кодом (см. CALCULATIONS).
+   AI только предлагает черновик — ничего не сохраняется без подтверждения.
    ===================================================================== */
 
 /* ---------------------------- УТИЛИТЫ ---------------------------- */
@@ -316,7 +363,7 @@ function esc(s){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
   });
 }
-function uid(){ return 'op_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+function uid(){ return 'id_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
 function fmtMoney(n, opts){
   opts = opts || {};
   n = Math.round(n || 0);
@@ -331,6 +378,7 @@ function fmtCompact(n){
   if(abs >= 1000) return sign + Math.round(abs/1000) + ' тыс ₽';
   return sign + abs + ' ₽';
 }
+function fmtPct(n){ if(!isFinite(n)) return '—'; return (n>=0?'':'−') + Math.abs(n).toFixed(1).replace('.0','') + '%'; }
 function todayDate(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
 function toISO(d){
   var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
@@ -340,8 +388,11 @@ function parseISO(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2
 function addDays(d, n){ var r = new Date(d); r.setDate(r.getDate()+n); return r; }
 function addMonths(d, n){ var r = new Date(d); r.setMonth(r.getMonth()+n); return r; }
 function startOfMonth(d){ return new Date(d.getFullYear(), d.getMonth(), 1); }
+function endOfMonth(d){ return new Date(d.getFullYear(), d.getMonth()+1, 0); }
 function isSameMonth(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth(); }
 var MONTHS_SHORT = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+var MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var ROMAN = ['I','II','III','IV'];
 function fmtDateShort(iso){ var d = parseISO(iso); return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear(); }
 function fmtDateHuman(iso){
   var d = parseISO(iso), t = todayDate();
@@ -356,23 +407,29 @@ function rand(min,max){ return Math.random()*(max-min)+min; }
 function randInt(min,max){ return Math.round(rand(min,max)); }
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function clamp(n,a,b){ return Math.max(a, Math.min(b,n)); }
+function sumBy(list, key){ return list.reduce(function(s,x){ return s + (x[key]||0); }, 0); }
 
 /* ---------------------------- СПРАВОЧНИКИ ---------------------------- */
+/* pnl: какая строка P&L получает эту категорию расхода.
+   'none'  — категория не попадает в P&L напрямую (только ДДС) — так
+             устроена «Закупка товара»: сама закупка не уменьшает прибыль,
+             прибыль уменьшается только себестоимостью ПРОДАННОГО (см. Продажи). */
 var CATEGORIES = [
-  {id:'sales',      name:'Продажи оборудования',    group:'revenue'},
-  {id:'consumables',name:'Расходники',               group:'cogs'},
-  {id:'equipment',  name:'Закупка оборудования',     group:'cogs'},
-  {id:'logistics',  name:'Логистика',                group:'cogs'},
-  {id:'marketing',  name:'Маркетинг',                group:'opex'},
-  {id:'salaries',   name:'Зарплаты',                 group:'opex'},
-  {id:'rent',       name:'Аренда',                   group:'opex'},
-  {id:'taxes',      name:'Налоги',                   group:'below'},
-  {id:'bank',       name:'Банковские комиссии',      group:'opex'},
-  {id:'loans',      name:'Кредиты и проценты',       group:'below'},
-  {id:'other',      name:'Прочее',                   group:'opex'}
+  {id:'sales',      name:'Продажи оборудования',    pnl:'none'},
+  {id:'equipment',  name:'Закупка оборудования',     pnl:'none'},
+  {id:'consumables',name:'Расходники',               pnl:'other'},
+  {id:'logistics',  name:'Логистика',                pnl:'logistics'},
+  {id:'marketing',  name:'Маркетинг',                pnl:'marketing'},
+  {id:'salaries',   name:'Зарплаты',                 pnl:'salaries'},
+  {id:'rent',       name:'Аренда',                   pnl:'rent'},
+  {id:'taxes',      name:'Налоги',                   pnl:'below'},
+  {id:'bank',       name:'Банковские комиссии',      pnl:'bank'},
+  {id:'loans',      name:'Кредиты и проценты',       pnl:'below'},
+  {id:'other',      name:'Прочее',                   pnl:'other'},
+  {id:'undetermined', name:'Не определено',          pnl:'other'}
 ];
 function catName(id){ var c = CATEGORIES.find(function(x){return x.id===id;}); return c? c.name : 'Прочее'; }
-function catGroup(id){ var c = CATEGORIES.find(function(x){return x.id===id;}); return c? c.group : 'opex'; }
+function catPnl(id){ var c = CATEGORIES.find(function(x){return x.id===id;}); return c? c.pnl : 'other'; }
 
 var ACCOUNTS = [
   {id:'main', name:'Расчётный счёт'},
@@ -381,12 +438,15 @@ var ACCOUNTS = [
 ];
 function accName(id){ var a = ACCOUNTS.find(function(x){return x.id===id;}); return a? a.name : id; }
 
-var STORE_KEY = 'kosmolik_finance_v1';
+var STORE_KEY = 'kosmolik_finance_v2';
 
 /* ---------------------------- STATE ---------------------------- */
 var STATE = {
-  operations: [],     // {id,date,amount,type,account,counterparty,category,comment,source,categoryGuessed}
-  payments: [],        // {id,party,amount,dueDate,type,purpose,status,linkedOpId}
+  operations: [],     // ДДС: {id,date,amount,type,account,counterparty,category,comment,source,categoryGuessed,saleId?}
+  sales: [],           // P&L-выручка: {id,date,counterparty,productId,productName,qty,price,cogs,comment,source,paymentOpId}
+  products: [],        // {id,name,qty,avgCost}
+  stockReceipts: [],   // приход товара: {id,date,productId,productName,qty,totalCost,supplier,comment,paymentOpId}
+  payments: [],        // дебиторка/кредиторка (план. платежи): {id,party,amount,dueDate,type,purpose,status}
   accountsOpening: {}, // {accountId: {balance, date}}
   route: 'dashboard'
 };
@@ -395,7 +455,8 @@ var STATE = {
 function saveState(){
   try{
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      operations: STATE.operations, payments: STATE.payments, accountsOpening: STATE.accountsOpening
+      operations: STATE.operations, sales: STATE.sales, products: STATE.products,
+      stockReceipts: STATE.stockReceipts, payments: STATE.payments, accountsOpening: STATE.accountsOpening
     }));
   }catch(e){ console.warn('Не удалось сохранить данные', e); }
 }
@@ -405,6 +466,9 @@ function loadState(){
     if(!raw) return false;
     var data = JSON.parse(raw);
     STATE.operations = data.operations || [];
+    STATE.sales = data.sales || [];
+    STATE.products = data.products || [];
+    STATE.stockReceipts = data.stockReceipts || [];
     STATE.payments = data.payments || [];
     STATE.accountsOpening = data.accountsOpening || {};
     return true;
@@ -412,41 +476,137 @@ function loadState(){
 }
 
 /* =====================================================================
+   ТОВАРЫ / ПРОДАЖИ — базовые операции
+   ===================================================================== */
+function findProduct(id){ return STATE.products.find(function(p){return p.id===id;}); }
+function findProductByName(name){
+  var n = (name||'').trim().toLowerCase();
+  return STATE.products.find(function(p){ return p.name.toLowerCase()===n; });
+}
+function findOrCreateProduct(name){
+  var p = findProductByName(name);
+  if(p) return p;
+  p = { id: uid(), name: (name||'').trim() || 'Без названия', qty: 0, avgCost: 0 };
+  STATE.products.push(p);
+  return p;
+}
+/* Приход товара: пересчитывает среднюю себестоимость (средневзвешенная),
+   увеличивает остаток. По желанию — сразу создаёт кассовую операцию (ДДС). */
+function receiveStock(opts){
+  var p = findOrCreateProduct(opts.productName);
+  var qty = Math.max(0, Math.round(opts.qty||0));
+  var totalCost = Math.max(0, Math.round(opts.totalCost||0));
+  var newQty = p.qty + qty;
+  p.avgCost = newQty > 0 ? Math.round((p.qty*p.avgCost + totalCost) / newQty) : p.avgCost;
+  p.qty = newQty;
+  var receipt = {
+    id: uid(), date: opts.date, productId: p.id, productName: p.name, qty: qty, totalCost: totalCost,
+    supplier: opts.supplier||'', comment: opts.comment||'', paymentOpId: null
+  };
+  STATE.stockReceipts.push(receipt);
+  if(opts.payNow){
+    var op = {
+      id: uid(), date: opts.date, amount: Math.max(0, Math.round(opts.paidAmount!=null?opts.paidAmount:totalCost)),
+      type:'expense', account: opts.account||'main', counterparty: opts.supplier||'',
+      category:'equipment', comment:'Приход товара: '+p.name+' × '+qty, source:'manual', categoryGuessed:false
+    };
+    STATE.operations.push(op);
+    receipt.paymentOpId = op.id;
+  }
+  saveState();
+  return { product:p, receipt:receipt };
+}
+/* Продажа: списывает остаток, фиксирует себестоимость проданного по
+   ТЕКУЩЕЙ средней себестоимости товара (снимок на дату продажи — так P&L
+   не меняется задним числом при следующих закупках). По желанию — сразу
+   создаёт кассовую операцию на сумму фактически полученной сейчас оплаты
+   (которая может быть меньше цены продажи — например доплата за уже
+   частично предоплаченный заказ). */
+function recordSale(opts){
+  var p = findOrCreateProduct(opts.productName);
+  var qty = Math.max(0, Math.round(opts.qty||0));
+  var price = Math.max(0, Math.round(opts.price||0));
+  var cogs = Math.round(qty * p.avgCost);
+  p.qty = p.qty - qty;
+  var sale = {
+    id: uid(), date: opts.date, counterparty: opts.counterparty||'', productId: p.id, productName: p.name,
+    qty: qty, price: price, cogs: cogs, comment: opts.comment||'', source: opts.source||'manual', paymentOpId: null
+  };
+  STATE.sales.push(sale);
+  if(opts.payNow){
+    var paid = Math.max(0, Math.round(opts.paidAmount!=null ? opts.paidAmount : price));
+    if(paid>0){
+      var op = {
+        id: uid(), date: opts.date, amount: paid, type:'income', account: opts.account||'main',
+        counterparty: opts.counterparty||'', category:'sales', comment:'Оплата за '+p.name, source:'manual',
+        categoryGuessed:false, saleId: sale.id
+      };
+      STATE.operations.push(op);
+      sale.paymentOpId = op.id;
+    }
+  }
+  saveState();
+  return { product:p, sale:sale };
+}
+function deleteSale(saleId){
+  var sale = STATE.sales.find(function(s){return s.id===saleId;});
+  if(!sale) return;
+  var p = findProduct(sale.productId);
+  if(p) p.qty += sale.qty; // возвращаем на остаток
+  STATE.sales = STATE.sales.filter(function(s){return s.id!==saleId;});
+  saveState();
+}
+function stockValueNow(){ return STATE.products.reduce(function(s,p){ return s + p.qty*p.avgCost; }, 0); }
+
+/* =====================================================================
    ТЕСТОВЫЕ ДАННЫЕ (сид) — генерируются один раз при первом открытии,
    дальше хранятся в localStorage браузера и меняются только вашими
-   действиями. "Сбросить демо-данные" внизу меню вернёт этот набор.
+   действиями. «Сбросить демо-данные» внизу меню вернёт этот набор.
    ===================================================================== */
 var POOL_CLIENTS = ["Клиника эстетики «Лея»","Салон красоты Argenta","Beauty Room Studio","Косметология «Флёр»","Медцентр «Диана Мед»","Салон «Чёрный жемчуг»","ИП Смирнова, частный кабинет","Клиника «Новый Взгляд»","Студия «Санрайз Бьюти»"];
-var POOL_DEVICES = ["Evolase","M22","Fotona 4D","HydraFacial MD","LPG Endospheres","RF-лифтинг SkinTight","Диодный лазер DioMax","Аппарат для чистки лица HydroPro"];
 var POOL_SUPPLIERS_EQ = ["ООО «ТехИмпорт Косметик»","Shanghai Beauty Tech Co.","ООО «ЕвроМед Оборудование»"];
 var POOL_LOGISTICS = ["Логистическая компания «КарГо Экспресс»","Таможенный брокер «ВЭД Сервис»","СДЭК (доставка по РФ)"];
 var POOL_CONSUM = ["ООО «Расходка Про»","Дистрибьютор «Космо Supply»","ИП Дистрибьюторов, расходные материалы"];
 var POOL_MARKETING = ["Таргетолог Павел С.","Агентство «ПиксельАдс»","Яндекс Директ","Маркетолог Ирина К."];
 var POOL_STAFF = ["Иванова А. — менеджер по продажам","Петров С. — сервис-инженер","Смирнова Е. — бухгалтер","Козлов Д. — логист"];
+var PRODUCT_DEFS = [
+  {name:'Evolase',                        priceMin:380000, priceMax:480000, cf:[0.40,0.48]},
+  {name:'M22',                            priceMin:340000, priceMax:420000, cf:[0.40,0.48]},
+  {name:'Fotona 4D',                      priceMin:420000, priceMax:520000, cf:[0.38,0.46]},
+  {name:'HydraFacial MD',                 priceMin:180000, priceMax:260000, cf:[0.42,0.50]},
+  {name:'LPG Endospheres',                priceMin:220000, priceMax:300000, cf:[0.40,0.48]},
+  {name:'RF-лифтинг SkinTight',           priceMin:150000, priceMax:220000, cf:[0.42,0.50]},
+  {name:'Диодный лазер DioMax',           priceMin:300000, priceMax:400000, cf:[0.40,0.48]},
+  {name:'Аппарат для чистки лица HydroPro',priceMin:120000, priceMax:180000, cf:[0.44,0.52]}
+];
 
 function seedIfEmpty(){
-  if(loadState() && STATE.operations.length) return;
-  STATE.operations = [];
-  STATE.payments = [];
+  if(loadState() && (STATE.operations.length || STATE.sales.length)) return;
+  STATE.operations = []; STATE.sales = []; STATE.products = []; STATE.stockReceipts = []; STATE.payments = [];
   var today = todayDate();
   var start = startOfMonth(addMonths(today, -6)); // 7 месяцев истории, включая текущий
   STATE.accountsOpening = {
-    main: { balance: 1650000, date: toISO(start) },
-    cash: { balance: 350000,  date: toISO(start) },
-    fx:   { balance: 310000,  date: toISO(start) }
+    main: { balance: 900000, date: toISO(start) },
+    cash: { balance: 250000,  date: toISO(start) },
+    fx:   { balance: 200000,  date: toISO(start) }
   };
 
-  function push(op){ op.id = uid(); STATE.operations.push(op); }
-  function addOp(daysFromMonthStart, monthStart, type, amount, account, counterparty, category, comment, opts){
+  function addOp(d, type, amount, account, counterparty, category, comment, opts){
     opts = opts || {};
-    var d = addDays(monthStart, daysFromMonthStart);
     if(d > today) d = new Date(today);
-    push(Object.assign({
-      date: toISO(d), amount: Math.round(amount), type: type, account: account,
+    STATE.operations.push(Object.assign({
+      id: uid(), date: toISO(d), amount: Math.round(amount), type: type, account: account,
       counterparty: counterparty, category: category, comment: comment || '',
       source: 'manual', categoryGuessed: false
     }, opts));
   }
+
+  // --- Стартовый остаток товара: заводим справочник и первую поставку каждой модели ---
+  PRODUCT_DEFS.forEach(function(def){
+    var qty = randInt(3,6);
+    var unitCost = Math.round(((def.priceMin+def.priceMax)/2) * rand(def.cf[0], def.cf[1]));
+    receiveStock({ productName: def.name, qty: qty, totalCost: unitCost*qty, date: toISO(start), supplier: pick(POOL_SUPPLIERS_EQ), payNow:true, account: pick(['main','fx']), comment:'Стартовая партия' });
+  });
 
   var cursor = new Date(start);
   var monthIndex = 0;
@@ -454,95 +614,127 @@ function seedIfEmpty(){
     var mStart = new Date(cursor);
     var isCurrentPartial = isSameMonth(mStart, today);
     var monthLen = isCurrentPartial ? (today.getDate()) : (new Date(mStart.getFullYear(), mStart.getMonth()+1, 0).getDate());
-    var growth = 1 + monthIndex*0.055; // лёгкий рост бизнеса во времени
+    var growth = 1 + monthIndex*0.05;
 
-    // --- Продажи оборудования (доход) ---
+    // --- Иногда пополняем склад ---
+    if(Math.random() < 0.55){
+      var def = pick(PRODUCT_DEFS);
+      var qty = randInt(2,5);
+      var unitCost = Math.round(((def.priceMin+def.priceMax)/2) * rand(def.cf[0], def.cf[1]));
+      var rDay = new Date(mStart); rDay.setDate(randInt(1,monthLen));
+      if(rDay>today) rDay = new Date(today);
+      receiveStock({ productName: def.name, qty: qty, totalCost: unitCost*qty, date: toISO(rDay), supplier: pick(POOL_SUPPLIERS_EQ), payNow: Math.random()<0.8, account: pick(['main','fx']), comment:'Пополнение партии' });
+    }
+
+    // --- Продажи товара (обычный случай — полная оплата в день продажи) ---
     var salesCount = randInt(4,7);
     for(var i=0;i<salesCount;i++){
-      var day = randInt(1, monthLen);
-      var amt = randInt(60000, 480000) * growth;
-      addOp(day-1, mStart, 'income', amt, pick(['main','fx']), pick(POOL_CLIENTS), 'sales', 'Оплата за '+pick(POOL_DEVICES));
+      var avail = PRODUCT_DEFS.filter(function(d){ var pp=findProductByName(d.name); return pp && pp.qty>0; });
+      var def2 = avail.length ? pick(avail) : pick(PRODUCT_DEFS);
+      var sDay = new Date(mStart); sDay.setDate(randInt(1,monthLen));
+      if(sDay>today) sDay = new Date(today);
+      var price = Math.round(randInt(def2.priceMin, def2.priceMax) * growth);
+      recordSale({ date: toISO(sDay), counterparty: pick(POOL_CLIENTS), productName: def2.name, qty:1, price: price,
+        comment:'Продажа: '+def2.name, payNow:true, paidAmount: price, account: pick(['main','fx']) });
     }
-    // --- Закупка оборудования (не каждый месяц) ---
-    if(Math.random() < 0.65){
-      var eqCount = randInt(1,2);
-      for(var e=0;e<eqCount;e++){
-        addOp(randInt(1,monthLen)-1, mStart, 'expense', randInt(150000,650000)*growth, pick(['main','fx']), pick(POOL_SUPPLIERS_EQ), 'equipment', 'Закупка партии оборудования');
-      }
-    }
+
     // --- Расходники ---
     var consCount = randInt(3,5);
     for(var c=0;c<consCount;c++){
-      addOp(randInt(1,monthLen)-1, mStart, 'expense', randInt(8000,45000), pick(['main','cash']), pick(POOL_CONSUM), 'consumables', 'Расходные материалы');
+      var cd=new Date(mStart); cd.setDate(randInt(1,monthLen)); if(cd>today) cd=new Date(today);
+      addOp(cd, 'expense', randInt(8000,45000), pick(['main','cash']), pick(POOL_CONSUM), 'consumables', 'Расходные материалы');
     }
     // --- Логистика ---
     var logCount = randInt(1,3);
     for(var l=0;l<logCount;l++){
-      addOp(randInt(1,monthLen)-1, mStart, 'expense', randInt(12000,70000), 'main', pick(POOL_LOGISTICS), 'logistics', 'Доставка / растаможка');
+      var ld=new Date(mStart); ld.setDate(randInt(1,monthLen)); if(ld>today) ld=new Date(today);
+      addOp(ld, 'expense', randInt(12000,70000), 'main', pick(POOL_LOGISTICS), 'logistics', 'Доставка / растаможка');
     }
     // --- Маркетинг ---
     var mkCount = randInt(2,4);
     for(var m=0;m<mkCount;m++){
-      addOp(randInt(1,monthLen)-1, mStart, 'expense', randInt(15000,90000), 'main', pick(POOL_MARKETING), 'marketing', 'Продвижение и реклама');
+      var md=new Date(mStart); md.setDate(randInt(1,monthLen)); if(md>today) md=new Date(today);
+      addOp(md, 'expense', randInt(15000,90000), 'main', pick(POOL_MARKETING), 'marketing', 'Продвижение и реклама');
     }
     // --- Зарплаты (около 5 числа) ---
     if(monthLen >= 5){
       POOL_STAFF.forEach(function(staff){
-        addOp(4, mStart, 'expense', randInt(70000,140000), 'main', staff, 'salaries', 'Заработная плата');
+        var sd=new Date(mStart); sd.setDate(5); if(sd>today) sd=new Date(today);
+        addOp(sd, 'expense', randInt(70000,140000), 'main', staff, 'salaries', 'Заработная плата');
       });
     }
     // --- Аренда (около 3 числа) ---
-    if(monthLen >= 3) addOp(2, mStart, 'expense', 95000, 'main', 'БЦ «Меридиан», аренда офиса и склада', 'rent', 'Аренда за месяц');
+    if(monthLen >= 3){ var rd=new Date(mStart); rd.setDate(3); if(rd>today) rd=new Date(today); addOp(rd, 'expense', 95000, 'main', 'БЦ «Меридиан», аренда офиса и склада', 'rent', 'Аренда за месяц'); }
     // --- Налоги ---
-    if(monthLen >= 25) addOp(24, mStart, 'expense', randInt(45000,130000)*growth, 'main', 'ФНС России', 'taxes', 'Налоговые платежи');
+    if(monthLen >= 25){ var td=new Date(mStart); td.setDate(24); if(td>today) td=new Date(today); addOp(td, 'expense', randInt(45000,130000)*growth, 'main', 'ФНС России', 'taxes', 'Налоговые платежи'); }
     // --- Банковские комиссии ---
     var bankCount = randInt(2,4);
     for(var b=0;b<bankCount;b++){
-      addOp(randInt(1,monthLen)-1, mStart, 'expense', randInt(500,6000), pick(['main','fx']), 'Банк — РКО и эквайринг', 'bank', 'Комиссия банка');
+      var bd=new Date(mStart); bd.setDate(randInt(1,monthLen)); if(bd>today) bd=new Date(today);
+      addOp(bd, 'expense', randInt(500,6000), pick(['main','fx']), 'Банк — РКО и эквайринг', 'bank', 'Комиссия банка');
     }
     // --- Кредиты и проценты ---
-    if(monthLen >= 10) addOp(9, mStart, 'expense', 35000, 'main', 'Банк — кредит на оборотные средства', 'loans', 'Платёж по кредиту');
+    if(monthLen >= 10){ var ld2=new Date(mStart); ld2.setDate(9); if(ld2>today) ld2=new Date(today); addOp(ld2, 'expense', 35000, 'main', 'Банк — кредит на оборотные средства', 'loans', 'Платёж по кредиту'); }
     // --- Прочее ---
-    if(Math.random() < 0.5) addOp(randInt(1,monthLen)-1, mStart, 'expense', randInt(3000,25000), 'cash', 'Разные хозяйственные нужды', 'other', 'Прочие расходы');
+    if(Math.random() < 0.5){ var od=new Date(mStart); od.setDate(randInt(1,monthLen)); if(od>today) od=new Date(today); addOp(od, 'expense', randInt(3000,25000), 'cash', 'Разные хозяйственные нужды', 'other', 'Прочие расходы'); }
 
     cursor = addMonths(cursor, 1);
     monthIndex++;
   }
 
-  // --- Намеренные "проблемные" операции для раздела «Нужно проверить" ---
-  var recentMonthStart = startOfMonth(today);
-  addOp(Math.max(0, today.getDate()-3), recentMonthStart, 'expense', 4200, 'main', 'Банк — РКО и эквайринг', 'bank', 'Комиссия банка', {});
-  addOp(Math.max(0, today.getDate()-3), recentMonthStart, 'expense', 4200, 'main', 'Банк — РКО и эквайринг', 'bank', 'Комиссия банка', {}); // дубль
-  push({ id:uid(), date: toISO(addDays(today,-2)), amount: 18500, type:'expense', account:'cash', counterparty:'', category:'other', comment:'нал расходы по мелочи', source:'manual', categoryGuessed:false }); // неполная (нет контрагента)
-  push({ id:uid(), date: toISO(addDays(today,-1)), amount: 100000, type:'expense', account:'main', counterparty:'маркетолог', category:'other', comment:'Сегодня оплатил маркетологу 100000', source:'ai', categoryGuessed:true }); // неизвестная категория (AI не был уверен)
-  push({ id:uid(), date: toISO(today), amount: 350000, type:'income', account:'main', counterparty:'', category:'sales', comment:'Пришло 350000 от клиента за Evolase', source:'ai', categoryGuessed:false }); // неполная (нет контрагента)
+  /* ---------------- Показательный пример: предоплата ≠ выручка ----------------
+     Клиент вносит предоплату в одном месяце, а сама продажа (передача
+     товара) и доплата оформляются позже — выручка признаётся только тогда. */
+  var prepayDate = new Date(addMonths(today,-4).getFullYear(), addMonths(today,-4).getMonth(), 10);
+  addOp(prepayDate, 'income', 300000, 'main', 'Клиника «Новый Взгляд»', 'sales', 'Предоплата за лазер Evolase');
+  var saleDate = new Date(addMonths(today,-2).getFullYear(), addMonths(today,-2).getMonth(), 5);
+  recordSale({ date: toISO(saleDate), counterparty:'Клиника «Новый Взгляд»', productName:'Evolase', qty:1, price:700000,
+    comment:'Продажа лазера Evolase (предоплата 300 000 ₽ была внесена в '+monthLabel(prepayDate)+', сейчас доплата и передача товара)',
+    payNow:true, paidAmount:400000, account:'main' });
 
-  /* ---------------- Платёжный календарь ---------------- */
+  /* ---------------- Ещё один пример: продажа с открытой задолженностью ---------------- */
+  var openSaleDate = addDays(today, -9);
+  var openSale = recordSale({ date: toISO(openSaleDate), counterparty:'Салон «Чёрный жемчуг»', productName:'HydraFacial MD', qty:1,
+    price: 210000, comment:'Продажа: HydraFacial MD (оплата ожидается)', payNow:false }).sale;
+  STATE.payments.push({ id: uid(), party:'Салон «Чёрный жемчуг»', amount: 210000, dueDate: toISO(addDays(today, 12)),
+    type:'income', purpose:'Оплата за HydraFacial MD (продажа от '+fmtDateShort(openSale.date)+')', status:'pending' });
+
+  /* --- Намеренные "проблемные" операции для раздела «Нужно проверить» --- */
+  var recentMonthStart = startOfMonth(today);
+  var flagDay = addDays(today,-3);
+  addOp(flagDay, 'expense', 4200, 'main', 'Банк — РКО и эквайринг', 'bank', 'Комиссия банка');
+  addOp(flagDay, 'expense', 4200, 'main', 'Банк — РКО и эквайринг', 'bank', 'Комиссия банка'); // дубль
+  STATE.operations.push({ id:uid(), date: toISO(addDays(today,-2)), amount: 18500, type:'expense', account:'cash', counterparty:'', category:'other', comment:'нал расходы по мелочи', source:'manual', categoryGuessed:false }); // неполная
+  STATE.operations.push({ id:uid(), date: toISO(addDays(today,-1)), amount: 100000, type:'expense', account:'main', counterparty:'маркетолог', category:'other', comment:'Сегодня оплатил маркетологу 100000', source:'ai', categoryGuessed:true }); // неизвестная категория
+
+  /* ---------------- Платёжный календарь (кредиторка + доп. дебиторка) ---------------- */
   function addPayment(party, amount, dueOffsetDays, type, purpose, status){
-    STATE.payments.push({
-      id: uid(), party: party, amount: Math.round(amount), dueDate: toISO(addDays(today, dueOffsetDays)),
-      type: type, purpose: purpose, status: status, linkedOpId: null
-    });
+    STATE.payments.push({ id: uid(), party: party, amount: Math.round(amount), dueDate: toISO(addDays(today, dueOffsetDays)), type: type, purpose: purpose, status: status });
   }
-  // Дебиторка — клиенты должны нам
-  addPayment(pick(POOL_CLIENTS), 220000, 3, 'income', 'Доплата за поставку оборудования', 'pending');
-  addPayment(pick(POOL_CLIENTS), 145000, 9, 'income', 'Оплата за партию расходников', 'pending');
-  addPayment(pick(POOL_CLIENTS), 98000, 21, 'income', 'Рассрочка за аппарат, 2-й платёж', 'pending');
-  addPayment('Клиника «Новый Взгляд»', 60000, -6, 'income', 'Финальный платёж по договору', 'overdue');
-  // Кредиторка — мы должны
+  addPayment(pick(POOL_CLIENTS), 145000, 9, 'income', 'Ожидаемая оплата за партию расходников', 'pending');
+  addPayment('Клиника «Новый Взгляд»', 60000, -6, 'income', 'Финальный платёж по договору обслуживания', 'overdue');
   addPayment(pick(POOL_SUPPLIERS_EQ), 380000, 5, 'expense', 'Оплата поставщику за оборудование', 'pending');
   addPayment('БЦ «Меридиан», аренда офиса и склада', 95000, 2, 'expense', 'Аренда за следующий месяц', 'pending');
   addPayment('Банк — кредит на оборотные средства', 35000, 1, 'expense', 'Ежемесячный платёж по кредиту', 'pending');
   addPayment('ФНС России', 78000, 14, 'expense', 'Авансовый платёж по УСН', 'pending');
   addPayment(pick(POOL_CONSUM), 32000, -3, 'expense', 'Поставка расходных материалов', 'overdue');
   addPayment(pick(POOL_MARKETING), 40000, 26, 'expense', 'Бюджет на рекламу, след. месяц', 'pending');
-  // Немного уже оплаченной истории
   addPayment(pick(POOL_SUPPLIERS_EQ), 210000, -20, 'expense', 'Оплата поставщику', 'paid');
   addPayment(pick(POOL_CLIENTS), 175000, -15, 'income', 'Оплата за оборудование', 'paid');
 
-  // Подстраховка: гарантируем, что счета не уходят в минус независимо от
-  // случайных сумм — иначе демо-данные при перегенерации иногда выглядели
-  // бы как кассовый разрыв, которого на самом деле нет.
+  // Подстраховка: остаток товара не должен уходить в минус в демо-наборе
+  // (в реальном использовании отрицательный остаток допустим — это лишь
+  // сигнал «продано больше, чем куплено», но для стартового демо это
+  // выглядело бы как ошибка).
+  STATE.products.forEach(function(p){
+    if(p.qty < 2){
+      var addQty = 2 - p.qty;
+      STATE.stockReceipts.push({ id:uid(), date: toISO(start), productId:p.id, productName:p.name, qty: addQty, totalCost: Math.round(addQty*p.avgCost), supplier:'Корректировка остатка', comment:'', paymentOpId:null });
+      p.qty += addQty; // средняя себестоимость не меняется — партия по той же цене
+    }
+  });
+
+  // Подстраховка: гарантируем, что счета не уходят в минус независимо от случайных сумм
   ACCOUNTS.forEach(function(a){
     var ops = STATE.operations.filter(function(o){ return o.account === a.id; })
       .sort(function(x,y){ return x.date < y.date ? -1 : 1; });
@@ -556,12 +748,7 @@ function seedIfEmpty(){
 
 /* =====================================================================
    CALCULATIONS — весь финансовый счёт живёт только здесь.
-   AI ничего не считает и не трогает эти функции.
    ===================================================================== */
-function opsUpTo(dateObj){
-  var iso = toISO(dateObj);
-  return STATE.operations.filter(function(o){ return o.date <= iso; });
-}
 function accountBalance(accId, asOf){
   var opening = STATE.accountsOpening[accId] ? STATE.accountsOpening[accId].balance : 0;
   var asOfIso = toISO(asOf);
@@ -573,11 +760,9 @@ function accountBalance(accId, asOf){
   });
   return opening + delta;
 }
-function moneyNow(){
-  var today = todayDate(), sum = 0;
-  ACCOUNTS.forEach(function(a){ sum += accountBalance(a.id, today); });
-  return sum;
-}
+function accountBalanceAsOf(dateObj){ var sum=0; ACCOUNTS.forEach(function(a){ sum += accountBalance(a.id, dateObj); }); return sum; }
+function moneyNow(){ return accountBalanceAsOf(todayDate()); }
+
 function opsInRange(fromIso, toIsoV, type){
   return STATE.operations.filter(function(o){
     if(o.date < fromIso || o.date > toIsoV) return false;
@@ -586,104 +771,135 @@ function opsInRange(fromIso, toIsoV, type){
   });
 }
 function sumOps(list){ return list.reduce(function(s,o){ return s + o.amount; }, 0); }
-
-function currentMonthRange(){
-  var today = todayDate();
-  return { from: toISO(startOfMonth(today)), to: toISO(today) };
+function salesInRange(fromIso, toIsoV){
+  return STATE.sales.filter(function(s){ return s.date >= fromIso && s.date <= toIsoV; });
 }
-function monthIncome(){ var r = currentMonthRange(); return sumOps(opsInRange(r.from, r.to, 'income')); }
-function monthExpense(){ var r = currentMonthRange(); return sumOps(opsInRange(r.from, r.to, 'expense')); }
+function receiptsInRange(fromIso, toIsoV){
+  return STATE.stockReceipts.filter(function(r){ return r.date >= fromIso && r.date <= toIsoV; });
+}
 
+/* ---------------- P&L: выручка и себестоимость — из «Продаж», а не из ДДС ---------------- */
 function pnlForRange(fromIso, toIsoV){
-  var incomeOps = opsInRange(fromIso, toIsoV, 'income');
-  var expenseOps = opsInRange(fromIso, toIsoV, 'expense');
-  var revenue = sumOps(incomeOps);
-  var cogs = sumOps(expenseOps.filter(function(o){ return catGroup(o.category)==='cogs'; }));
-  var opex = sumOps(expenseOps.filter(function(o){ return catGroup(o.category)==='opex'; }));
-  var below = sumOps(expenseOps.filter(function(o){ return catGroup(o.category)==='below'; }));
+  var sales = salesInRange(fromIso, toIsoV);
+  var revenue = sumBy(sales, 'price');
+  var cogs = sumBy(sales, 'cogs');
+  var gross = revenue - cogs;
+  var expOps = opsInRange(fromIso, toIsoV, 'expense');
+  function line(key){ return sumOps(expOps.filter(function(o){ return catPnl(o.category)===key; })); }
+  var marketing=line('marketing'), salaries=line('salaries'), rent=line('rent'), logistics=line('logistics'), bank=line('bank'), other=line('other');
+  var opex = marketing+salaries+rent+logistics+bank+other;
+  var operating = gross - opex;
+  var below = line('below');
+  var net = operating - below;
   return {
-    revenue: revenue, cogs: cogs, opex: opex, below: below,
-    gross: revenue - cogs,
-    operating: revenue - cogs - opex,
-    totalExpense: sumOps(expenseOps)
+    revenue:revenue, cogs:cogs, gross:gross, grossPct: revenue? gross/revenue*100 : 0,
+    marketing:marketing, salaries:salaries, rent:rent, logistics:logistics, bank:bank, other:other, opex:opex,
+    operating:operating, operatingPct: revenue? operating/revenue*100 : 0,
+    below:below, net:net, netPct: revenue? net/revenue*100 : 0
   };
 }
-function currentMonthPnl(){ var r = currentMonthRange(); return pnlForRange(r.from, r.to); }
-function prevMonthPnl(){
-  var today = todayDate();
-  var prevStart = startOfMonth(addMonths(today, -1));
-  var prevEnd = addDays(startOfMonth(today), -1);
-  return pnlForRange(toISO(prevStart), toISO(prevEnd));
+/* ---------------- ДДС: остаток на начало/конец, поступления, списания ---------------- */
+function cashFlowForRange(fromIso, toIsoV){
+  var openingBal = accountBalanceAsOf(addDays(parseISO(fromIso), -1));
+  var incomeOps = opsInRange(fromIso, toIsoV, 'income');
+  var expenseOps = opsInRange(fromIso, toIsoV, 'expense');
+  var inc = sumOps(incomeOps), exp = sumOps(expenseOps);
+  return { openingBal:openingBal, inc:inc, exp:exp, net: inc-exp, closingBal: openingBal+inc-exp, incomeOps:incomeOps, expenseOps:expenseOps };
 }
-
-function receivablesTotal(){
-  return sumOps ? STATE.payments.filter(function(p){ return p.type==='income' && p.status!=='paid'; }).reduce(function(s,p){return s+p.amount;},0) : 0;
-}
-function payablesTotal(){
-  return STATE.payments.filter(function(p){ return p.type==='expense' && p.status!=='paid'; }).reduce(function(s,p){return s+p.amount;},0);
-}
-function effectiveStatus(p){
-  if(p.status === 'paid') return 'paid';
-  var today = todayDate();
-  return (parseISO(p.dueDate) < today) ? 'overdue' : 'pending';
-}
-function paymentsWithin(days){
-  var today = todayDate(), limit = addDays(today, days);
-  return STATE.payments.filter(function(p){
-    if(p.status === 'paid') return false;
-    var d = parseISO(p.dueDate);
-    return d <= limit; // включает и просроченные — их тоже нужно закрыть в этот период
+function cashByCategory(fromIso, toIsoV){
+  var ops = opsInRange(fromIso, toIsoV);
+  var map = {};
+  ops.forEach(function(o){
+    var key = o.category+'|'+o.type;
+    if(!map[key]) map[key] = { id:o.category, type:o.type, name:catName(o.category), amount:0 };
+    map[key].amount += o.amount;
   });
+  return Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){ return b.amount-a.amount; });
 }
-function paymentsSum(list, type){
-  return list.filter(function(p){ return p.type===type; }).reduce(function(s,p){ return s+p.amount; }, 0);
+function opexByCategory(fromIso, toIsoV){
+  var ops = opsInRange(fromIso, toIsoV, 'expense').filter(function(o){ return catPnl(o.category)!=='none' && catPnl(o.category)!=='below'; });
+  var map = {};
+  ops.forEach(function(o){ map[o.category] = (map[o.category]||0) + o.amount; });
+  return Object.keys(map).map(function(id){ return {id:id, name:catName(id), amount:map[id]}; }).sort(function(a,b){return b.amount-a.amount;});
 }
 
-function monthlySeries(n){
-  var today = todayDate();
-  var out = [];
-  for(var i=n-1;i>=0;i--){
-    var mStart = startOfMonth(addMonths(today, -i));
-    var mEndCap = (i===0) ? today : new Date(mStart.getFullYear(), mStart.getMonth()+1, 0);
-    var pnl = pnlForRange(toISO(mStart), toISO(mEndCap));
-    out.push({ label: monthLabel(mStart), shortLabel: MONTHS_SHORT[mStart.getMonth()], from: toISO(mStart), to: toISO(mEndCap), revenue: pnl.revenue, expense: pnl.totalExpense, gross: pnl.gross, operating: pnl.operating });
-  }
+/* ---------------- Дебиторка / кредиторка (пока — ручной план. учёт) ---------------- */
+function receivablesTotal(){ return STATE.payments.filter(function(p){return p.type==='income'&&p.status!=='paid';}).reduce(function(s,p){return s+p.amount;},0); }
+function payablesTotal(){ return STATE.payments.filter(function(p){return p.type==='expense'&&p.status!=='paid';}).reduce(function(s,p){return s+p.amount;},0); }
+function effectiveStatus(p){ if(p.status==='paid') return 'paid'; return (parseISO(p.dueDate) < todayDate()) ? 'overdue' : 'pending'; }
+function paymentsWithin(days){
+  var limit = addDays(todayDate(), days);
+  return STATE.payments.filter(function(p){ if(p.status==='paid') return false; return parseISO(p.dueDate) <= limit; });
+}
+function paymentsSum(list, type){ return list.filter(function(p){return p.type===type;}).reduce(function(s,p){return s+p.amount;},0); }
+
+/* ---------------- Периоды: месяц / квартал / год ---------------- */
+function periodRange(period){
+  var today = todayDate(), from, fullTo;
+  if(period.type==='month'){ from = startOfMonth(period.anchor); fullTo = endOfMonth(period.anchor); }
+  else if(period.type==='quarter'){ var qm = Math.floor(period.anchor.getMonth()/3)*3; from = new Date(period.anchor.getFullYear(), qm, 1); fullTo = new Date(from.getFullYear(), from.getMonth()+3, 0); }
+  else { from = new Date(period.anchor.getFullYear(),0,1); fullTo = new Date(period.anchor.getFullYear(),11,31); }
+  var to = fullTo > today ? today : fullTo;
+  if(to < from) to = from;
+  return { from:from, to:to, fullTo:fullTo };
+}
+function shiftPeriod(period, dir){
+  var a = new Date(period.anchor);
+  if(period.type==='month') a = addMonths(a, dir);
+  else if(period.type==='quarter') a = addMonths(a, dir*3);
+  else a = new Date(a.getFullYear()+dir, 0, 1);
+  return { type: period.type, anchor: a };
+}
+function periodContainsToday(period){ var r = periodRange(period), t = todayDate(); return t>=r.from && t<=r.fullTo; }
+function periodLabel(period){
+  var y = period.anchor.getFullYear();
+  if(period.type==='month') return MONTHS_NOM[period.anchor.getMonth()] + ' ' + y;
+  if(period.type==='quarter') return ROMAN[Math.floor(period.anchor.getMonth()/3)] + ' квартал ' + y;
+  return String(y);
+}
+function periodOptions(type){
+  var today = todayDate(), out = [];
+  if(type==='month'){ for(var i=0;i<15;i++){ var a=startOfMonth(addMonths(today,-i)); out.push({v:toISO(a), label: MONTHS_NOM[a.getMonth()]+' '+a.getFullYear()}); } }
+  else if(type==='quarter'){ var qNow = new Date(today.getFullYear(), Math.floor(today.getMonth()/3)*3, 1); for(var j=0;j<8;j++){ var b=addMonths(qNow,-3*j); out.push({v:toISO(b), label: ROMAN[Math.floor(b.getMonth()/3)]+' квартал '+b.getFullYear()}); } }
+  else { for(var k=0;k<5;k++){ out.push({v: (today.getFullYear()-k)+'-01-01', label:String(today.getFullYear()-k)}); } }
   return out;
 }
+var PERIOD = { type:'month', anchor: startOfMonth(todayDate()) }; // общий период для Dashboard / P&L / ДДС / Товаров / Продаж
 
-function expenseByCategory(fromIso, toIsoV){
-  var expenseOps = opsInRange(fromIso, toIsoV, 'expense');
-  var map = {};
-  expenseOps.forEach(function(o){
-    map[o.category] = (map[o.category]||0) + o.amount;
+/* Точки для графиков — гранулярность зависит от типа периода:
+   месяц → по дням; квартал → 3 точки (по месяцам); год → 12 точек (по месяцам). */
+function periodPoints(period){
+  var r = periodRange(period);
+  var out = [];
+  if(period.type==='month'){
+    var d = new Date(r.from);
+    while(d <= r.to){
+      var iso = toISO(d);
+      out.push({ label: String(d.getDate()), shortLabel: String(d.getDate()), from: iso, to: iso, dateObj:new Date(d) });
+      d = addDays(d,1);
+    }
+  } else {
+    var cursor = new Date(r.from);
+    var endMonthCursor = new Date(r.fullTo.getFullYear(), r.fullTo.getMonth(), 1);
+    while(cursor <= endMonthCursor){
+      var mTo = endOfMonth(cursor); if(mTo > r.to) mTo = new Date(r.to); if(mTo < cursor) mTo = new Date(cursor);
+      out.push({ label: monthLabel(cursor), shortLabel: MONTHS_SHORT[cursor.getMonth()], from: toISO(cursor), to: toISO(mTo), dateObj:new Date(mTo) });
+      cursor = addMonths(cursor,1);
+    }
+  }
+  out.forEach(function(p){
+    var pnl = pnlForRange(p.from, p.to);
+    p.revenue = pnl.revenue; p.gross = pnl.gross; p.operating = pnl.operating;
+    p.cashIn = sumOps(opsInRange(p.from,p.to,'income'));
+    p.cashOut = sumOps(opsInRange(p.from,p.to,'expense'));
+    p.balance = accountBalanceAsOf(p.dateObj);
   });
-  return Object.keys(map).map(function(id){ return { id:id, name: catName(id), amount: map[id] }; })
-    .sort(function(a,b){ return b.amount - a.amount; });
-}
-
-function cashTrend(months){
-  var today = todayDate();
-  var start = startOfMonth(addMonths(today, -(months-1)));
-  var points = [];
-  var cursor = new Date(start);
-  while(cursor <= today){
-    points.push({ date: toISO(cursor), value: (function(){
-      var sum = 0; ACCOUNTS.forEach(function(a){ sum += accountBalance(a.id, cursor); }); return sum;
-    })() });
-    cursor = addDays(cursor, Math.max(1, Math.round((months*30)/48))); // ~48 точек на графике
-  }
-  // гарантируем точку "сегодня"
-  var last = points[points.length-1];
-  if(!last || last.date !== toISO(today)){
-    var sum = 0; ACCOUNTS.forEach(function(a){ sum += accountBalance(a.id, today); });
-    points.push({ date: toISO(today), value: sum });
-  }
-  return points;
+  return out;
 }
 
 /* ---------------------- «Нужно проверить» ---------------------- */
 function findReviewIssues(){
-  var issues = { duplicates: [], unknownCategory: [], incomplete: [] };
+  var issues = { duplicates: [], unknownCategory: [], incomplete: [], orphanRevenue: [] };
   var seen = {};
   STATE.operations.forEach(function(o){
     var key = o.date+'|'+o.amount+'|'+o.type+'|'+(o.counterparty||'').trim().toLowerCase();
@@ -694,25 +910,23 @@ function findReviewIssues(){
   });
   STATE.operations.forEach(function(o){
     if(o.categoryGuessed) issues.unknownCategory.push(o);
-    if(!o.counterparty || !o.counterparty.trim() || !o.account || !o.amount){
-      issues.incomplete.push(o);
-    }
+    if(!o.counterparty || !o.counterparty.trim() || !o.account || !o.amount) issues.incomplete.push(o);
+    if(o.type==='income' && o.category==='sales' && !o.saleId) issues.orphanRevenue.push(o);
   });
   return issues;
 }
 function reviewCount(){
   var i = findReviewIssues();
   var dupOps = 0; i.duplicates.forEach(function(g){ dupOps += g.length; });
-  return dupOps + i.unknownCategory.length + i.incomplete.length;
+  return dupOps + i.unknownCategory.length + i.incomplete.length + i.orphanRevenue.length;
 }
 
 /* =====================================================================
    AI-ПОЛЕ «Напиши как есть» — распознаёт свободный текст в черновик
-   операции. Это детерминированный текстовый разбор (ключевые слова +
-   числа), а не обращение к большой языковой модели — так устроена эта
-   версия приложения, чтобы работать прямо в браузере без сервера.
-   Результат ВСЕГДА показывается как черновик и требует подтверждения —
-   ничего не попадает в операции автоматически.
+   операции (ДДС). Детерминированный текстовый разбор (ключевые слова +
+   числа), категория выбирается ТОЛЬКО из существующего справочника, либо
+   ставится «Не определено». Результат всегда показывается как черновик и
+   требует подтверждения — ничего не сохраняется автоматически.
    ===================================================================== */
 var EXPENSE_VERBS = /оплатил[а]?|заплатил[а]?|купил[а]?|потратил[а]?|списал[а]?|перевел[а]?|перечислил[а]?|отдал[а]?/i;
 var INCOME_VERBS = /пришл[оа]|поступил[аои]|получил[а]?|зачислил[аи]|оплатили нам|заплатили нам|пришел|пришёл/i;
@@ -729,8 +943,6 @@ var CATEGORY_KEYWORDS = [
   { id:'consumables', words:['расходник','расходные материал','гель','картридж'] },
   { id:'sales',       words:['клиент','продажа','оборудован','аппарат','евола','evolase','m22','fotona','hydrafacial','lpg','skintight','diomax'] }
 ];
-
-var STOPWORDS = ["сегодня","вчера","завтра","оплатил","оплатила","заплатил","заплатила","купил","купила","потратил","потратила","списал","списала","перевел","перевела","перечислил","перечислила","отдал","отдала","пришло","пришла","пришел","пришёл","поступило","поступила","получил","получила","зачислили","зачислила","нам","от","за","руб","рублей","р","₽","тыс","тысяч","млн","миллион","и","в","на","по","с","к"];
 
 function parseAmount(text){
   var t = text.toLowerCase();
@@ -772,24 +984,19 @@ function parseCategory(text){
       if(t.indexOf(group.words[j]) !== -1) return { id: group.id, guessed:false };
     }
   }
-  return { id:'other', guessed:true };
+  return { id:'undetermined', guessed:true };
 }
-function parseCounterparty(text, direction){
+function parseCounterparty(text){
   var t = text;
-  // "от <кого>" — типичный паттерн для дохода
   var mFrom = t.match(/от\s+([а-яa-zё0-9«»"'.\- ]{2,40}?)(?:\s+(?:за|по|на)\b|[.,]|$)/i);
   if(mFrom){
     var cand = mFrom[1].trim();
     if(cand && cand.split(' ').length <= 6) return titleCaseSoft(cand);
   }
-  // после глагола расхода — дательный падеж существительного (эвристика: слово сразу после глагола)
   var afterVerb = t.match(new RegExp('(?:'+EXPENSE_VERBS.source+')\\s+([а-яё]+(?:\\s+[а-яё]+){0,2})', 'i'));
   if(afterVerb){
-    var w = afterVerb[1].trim();
-    var wl = w.toLowerCase();
-    if(!/^(за|на|по|в|с|к)\b/.test(wl) && wl.length>2){
-      return titleCaseSoft(w);
-    }
+    var w = afterVerb[1].trim(), wl = w.toLowerCase();
+    if(!/^(за|на|по|в|с|к)\b/.test(wl) && wl.length>2) return titleCaseSoft(w);
   }
   return '';
 }
@@ -798,14 +1005,12 @@ function titleCaseSoft(s){
   if(!s) return s;
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
-function guessAccount(direction){ return direction==='income' ? 'main' : 'main'; }
-
 function parseOperationText(text){
   var direction = parseDirection(text);
   var amount = parseAmount(text);
   var date = parseDate(text);
   var cat = parseCategory(text);
-  var counterparty = parseCounterparty(text, direction);
+  var counterparty = parseCounterparty(text);
   var warnings = [];
   if(!direction){
     direction = amount && /пришл|поступ|получ/i.test(text) ? 'income' : 'expense';
@@ -813,9 +1018,9 @@ function parseOperationText(text){
   }
   if(!amount) warnings.push('Не нашли сумму в тексте — укажите вручную.');
   if(!counterparty) warnings.push('Не удалось определить контрагента — укажите вручную.');
-  if(cat.guessed) warnings.push('Категория определена неуверенно — проверьте.');
+  if(cat.guessed) warnings.push('Категория не определена — выберите вручную.');
   return {
-    date: date, amount: amount || 0, type: direction, account: guessAccount(direction),
+    date: date, amount: amount || 0, type: direction, account: 'main',
     counterparty: counterparty, category: cat.id, categoryGuessed: cat.guessed,
     comment: text.trim(), source: 'ai', warnings: warnings
   };
@@ -836,7 +1041,6 @@ function showTip(x, y, html){
   t.classList.add('show');
 }
 function hideTip(){ if(TIP) TIP.classList.remove('show'); }
-
 function svgNS(tag, attrs){
   var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for(var k in attrs){ el.setAttribute(k, attrs[k]); }
@@ -852,25 +1056,13 @@ function niceMax(v){
 function roundedTopRectPath(x, y, w, h, r){
   if(h <= 0) return '';
   r = Math.min(r, w/2, h);
-  return 'M'+x+','+(y+h)+
-    ' L'+x+','+(y+r)+
-    ' Q'+x+','+y+' '+(x+r)+','+y+
-    ' L'+(x+w-r)+','+y+
-    ' Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+
-    ' L'+(x+w)+','+(y+h)+' Z';
+  return 'M'+x+','+(y+h)+' L'+x+','+(y+r)+' Q'+x+','+y+' '+(x+r)+','+y+' L'+(x+w-r)+','+y+' Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+' L'+(x+w)+','+(y+h)+' Z';
 }
 function roundedBottomRectPath(x, y, w, h, r){
   if(h <= 0) return '';
   r = Math.min(r, w/2, h);
-  return 'M'+x+','+y+
-    ' L'+(x+w)+','+y+
-    ' L'+(x+w)+','+(y+h-r)+
-    ' Q'+(x+w)+','+(y+h)+' '+(x+w-r)+','+(y+h)+
-    ' L'+(x+r)+','+(y+h)+
-    ' Q'+x+','+(y+h)+' '+x+','+(y+h-r)+
-    ' Z';
+  return 'M'+x+','+y+' L'+(x+w)+','+y+' L'+(x+w)+','+(y+h-r)+' Q'+(x+w)+','+(y+h)+' '+(x+w-r)+','+(y+h)+' L'+(x+r)+','+(y+h)+' Q'+x+','+(y+h)+' '+x+','+(y+h-r)+' Z';
 }
-
 function chartBase(wrap, h){
   wrap.innerHTML = '';
   var w = Math.max(280, wrap.clientWidth || 480);
@@ -878,22 +1070,21 @@ function chartBase(wrap, h){
   wrap.appendChild(svg);
   return { svg:svg, w:w, h:h };
 }
-function inkVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function sparseLabelStep(n){ return Math.max(1, Math.ceil(n/8)); }
 
-/* ---- Столбчатый график, одна серия (Выручка по месяцам) ---- */
+/* ---- Столбчатый график, одна серия ---- */
 function buildBarChart(wrap, points, opts){
   opts = opts || {};
   var PAD_L=40, PAD_B=22, PAD_T=16;
   var b = chartBase(wrap, 200);
   var plotW = b.w - PAD_L - 8, plotH = b.h - PAD_B - PAD_T;
   var max = niceMax(Math.max.apply(null, points.map(function(p){return p.value;})) * 1.18 || 1);
-  var n = points.length;
-  var gap = 6;
-  var barW = clamp((plotW - (n-1)*gap)/n, 6, 24);
+  var n = points.length, gap = n>15?2:6;
+  var barW = clamp((plotW - (n-1)*gap)/n, n>20?2:6, 24);
   var usedW = n*barW + (n-1)*gap;
   var offsetX = PAD_L + (plotW - usedW)/2;
+  var step = sparseLabelStep(n);
 
-  // gridlines
   [0,0.5,1].forEach(function(f){
     var y = PAD_T + plotH*(1-f);
     b.svg.appendChild(svgNS('line', {x1:PAD_L, x2:b.w-4, y1:y, y2:y, stroke:'var(--grid)', 'stroke-width':1}));
@@ -906,17 +1097,19 @@ function buildBarChart(wrap, points, opts){
     var x = offsetX + i*(barW+gap);
     var hgt = plotH * (p.value/max);
     var y = PAD_T + plotH - hgt;
-    var path = svgNS('path', { d: roundedTopRectPath(x,y,barW,hgt,4), style:'fill:'+(opts.color||'var(--accent)'), class:'bar-mark' });
+    var path = svgNS('path', { d: roundedTopRectPath(x,y,barW,hgt,Math.min(4,barW/2)), style:'fill:'+(opts.color||'var(--accent)'), class:'bar-mark' });
     b.svg.appendChild(path);
-    var lbl = svgNS('text', {x:x+barW/2, y:b.h-6, 'text-anchor':'middle', 'font-size':10, fill:'var(--ink-muted)'});
-    lbl.textContent = p.shortLabel || p.label;
-    b.svg.appendChild(lbl);
-    if(i === points.length-1){
+    if(i % step === 0 || i === n-1){
+      var lbl = svgNS('text', {x:x+barW/2, y:b.h-6, 'text-anchor':'middle', 'font-size':10, fill:'var(--ink-muted)'});
+      lbl.textContent = p.shortLabel || p.label;
+      b.svg.appendChild(lbl);
+    }
+    if(i === points.length-1 && p.value>0){
       var vlbl = svgNS('text', {x:x+barW/2, y:y-6, 'text-anchor':'middle', 'font-size':11, fill:'var(--ink)', 'font-weight':700});
       vlbl.textContent = fmtCompact(p.value);
       b.svg.appendChild(vlbl);
     }
-    var hit = svgNS('rect', {x:x-2, y:PAD_T, width:barW+4, height:plotH, fill:'transparent', class:'bar-mark', style:'cursor:pointer'});
+    var hit = svgNS('rect', {x:x-gap/2, y:PAD_T, width:barW+gap, height:plotH, fill:'transparent', class:'bar-mark', style:'cursor:pointer'});
     hit.addEventListener('pointermove', function(ev){
       showTip(ev.clientX, ev.clientY, '<div class="tt-title">'+esc(p.label)+'</div><div class="tt-row"><span class="k">Значение</span><b class="num">'+fmtMoney(p.value)+'</b></div>');
     });
@@ -926,7 +1119,7 @@ function buildBarChart(wrap, points, opts){
   });
 }
 
-/* ---- Диаграмма прибыль/убыток по месяцам (диверг. от нуля) ---- */
+/* ---- Диаграмма прибыль/убыток (диверг. от нуля) ---- */
 function buildDivergingBarChart(wrap, points, opts){
   opts = opts || {};
   var PAD_L=44, PAD_B=22, PAD_T=16;
@@ -934,10 +1127,11 @@ function buildDivergingBarChart(wrap, points, opts){
   var plotW = b.w - PAD_L - 8, plotH = b.h - PAD_B - PAD_T;
   var maxAbs = niceMax(Math.max.apply(null, points.map(function(p){return Math.abs(p.value);})) * 1.25 || 1);
   var zeroY = PAD_T + plotH/2;
-  var n = points.length, gap = 6;
-  var barW = clamp((plotW - (n-1)*gap)/n, 6, 24);
+  var n = points.length, gap = n>15?2:6;
+  var barW = clamp((plotW - (n-1)*gap)/n, n>20?2:6, 24);
   var usedW = n*barW + (n-1)*gap;
   var offsetX = PAD_L + (plotW - usedW)/2;
+  var step = sparseLabelStep(n);
 
   b.svg.appendChild(svgNS('line', {x1:PAD_L, x2:b.w-4, y1:zeroY, y2:zeroY, stroke:'var(--baseline)', 'stroke-width':1}));
   [ -1, 1 ].forEach(function(f){
@@ -952,14 +1146,16 @@ function buildDivergingBarChart(wrap, points, opts){
     var hgt = (plotH/2) * (Math.abs(p.value)/maxAbs);
     var positive = p.value >= 0;
     var color = positive ? 'var(--good)' : 'var(--critical)';
-    var path;
-    if(positive) path = svgNS('path', { d: roundedTopRectPath(x, zeroY-hgt, barW, hgt, 4), style:'fill:'+color, class:'bar-mark' });
-    else path = svgNS('path', { d: roundedBottomRectPath(x, zeroY, barW, hgt, 4), style:'fill:'+color, class:'bar-mark' });
+    var path = positive
+      ? svgNS('path', { d: roundedTopRectPath(x, zeroY-hgt, barW, hgt, Math.min(4,barW/2)), style:'fill:'+color, class:'bar-mark' })
+      : svgNS('path', { d: roundedBottomRectPath(x, zeroY, barW, hgt, Math.min(4,barW/2)), style:'fill:'+color, class:'bar-mark' });
     b.svg.appendChild(path);
-    var lbl = svgNS('text', {x:x+barW/2, y:b.h-6, 'text-anchor':'middle', 'font-size':10, fill:'var(--ink-muted)'});
-    lbl.textContent = p.shortLabel || p.label;
-    b.svg.appendChild(lbl);
-    var hit = svgNS('rect', {x:x-2, y:PAD_T, width:barW+4, height:plotH, fill:'transparent', style:'cursor:pointer'});
+    if(i % step === 0 || i === n-1){
+      var lbl = svgNS('text', {x:x+barW/2, y:b.h-6, 'text-anchor':'middle', 'font-size':10, fill:'var(--ink-muted)'});
+      lbl.textContent = p.shortLabel || p.label;
+      b.svg.appendChild(lbl);
+    }
+    var hit = svgNS('rect', {x:x-gap/2, y:PAD_T, width:barW+gap, height:plotH, fill:'transparent', style:'cursor:pointer'});
     hit.addEventListener('pointermove', function(ev){
       showTip(ev.clientX, ev.clientY, '<div class="tt-title">'+esc(p.label)+'</div><div class="tt-row"><span class="k">'+(positive?'Прибыль':'Убыток')+'</span><b class="num" style="color:'+color+'">'+fmtMoney(p.value)+'</b></div>');
     });
@@ -976,10 +1172,11 @@ function buildGroupedBarChart(wrap, points, opts){
   var b = chartBase(wrap, 200);
   var plotW = b.w - PAD_L - 8, plotH = b.h - PAD_B - PAD_T;
   var max = niceMax(Math.max.apply(null, points.map(function(p){return Math.max(p.a,p.bv);})) * 1.2 || 1);
-  var n = points.length, groupGap = 14, innerGap = 2;
+  var n = points.length, groupGap = n>15?4:14, innerGap = 2;
   var groupW = (plotW - (n-1)*groupGap)/n;
-  var barW = clamp((groupW - innerGap)/2, 4, 22);
+  var barW = clamp((groupW - innerGap)/2, 2, 22);
   var offsetX = PAD_L;
+  var step = sparseLabelStep(n);
 
   [0,0.5,1].forEach(function(f){
     var y = PAD_T + plotH*(1-f);
@@ -992,13 +1189,15 @@ function buildGroupedBarChart(wrap, points, opts){
   points.forEach(function(p, i){
     var gx = offsetX + i*(groupW+groupGap);
     var hA = plotH*(p.a/max), hB = plotH*(p.bv/max);
-    var pathA = svgNS('path', { d: roundedTopRectPath(gx, PAD_T+plotH-hA, barW, hA, 4), style:'fill:var(--series-income)', class:'bar-mark' });
-    var pathB = svgNS('path', { d: roundedTopRectPath(gx+barW+innerGap, PAD_T+plotH-hB, barW, hB, 4), style:'fill:var(--series-expense)', class:'bar-mark' });
+    var pathA = svgNS('path', { d: roundedTopRectPath(gx, PAD_T+plotH-hA, barW, hA, Math.min(4,barW/2)), style:'fill:var(--series-income)', class:'bar-mark' });
+    var pathB = svgNS('path', { d: roundedTopRectPath(gx+barW+innerGap, PAD_T+plotH-hB, barW, hB, Math.min(4,barW/2)), style:'fill:var(--series-expense)', class:'bar-mark' });
     b.svg.appendChild(pathA); b.svg.appendChild(pathB);
-    var lbl = svgNS('text', {x:gx+groupW/2, y:b.h-6, 'text-anchor':'middle', 'font-size':10, fill:'var(--ink-muted)'});
-    lbl.textContent = p.shortLabel || p.label;
-    b.svg.appendChild(lbl);
-    var hit = svgNS('rect', {x:gx-3, y:PAD_T, width:groupW+6, height:plotH, fill:'transparent', style:'cursor:pointer'});
+    if(i % step === 0 || i === n-1){
+      var lbl = svgNS('text', {x:gx+groupW/2, y:b.h-6, 'text-anchor':'middle', 'font-size':10, fill:'var(--ink-muted)'});
+      lbl.textContent = p.shortLabel || p.label;
+      b.svg.appendChild(lbl);
+    }
+    var hit = svgNS('rect', {x:gx-groupGap/2, y:PAD_T, width:groupW+groupGap, height:plotH, fill:'transparent', style:'cursor:pointer'});
     hit.addEventListener('pointermove', function(ev){
       showTip(ev.clientX, ev.clientY, '<div class="tt-title">'+esc(p.label)+'</div>'+
         '<div class="tt-row"><span class="k"><span class="tt-key" style="background:var(--series-income)"></span>Поступления</span><b class="num">'+fmtMoney(p.a)+'</b></div>'+
@@ -1024,8 +1223,7 @@ function buildLineChart(wrap, points, opts){
   function Y(v){ return PAD_T + plotH*(1-(v-vMin)/range); }
 
   [0,0.5,1].forEach(function(f){
-    var val = vMin + range*f;
-    var y = Y(val);
+    var val = vMin + range*f, y = Y(val);
     b.svg.appendChild(svgNS('line', {x1:PAD_L, x2:b.w-4, y1:y, y2:y, stroke:'var(--grid)', 'stroke-width':1}));
     var t = svgNS('text', {x:PAD_L-8, y:y+3, 'text-anchor':'end', 'font-size':10, fill:'var(--ink-muted)'});
     t.textContent = fmtCompact(val);
@@ -1043,13 +1241,12 @@ function buildLineChart(wrap, points, opts){
   vlbl.textContent = fmtCompact(points[lastI].value);
   b.svg.appendChild(vlbl);
 
-  // hover hit zones per segment
-  var step = Math.max(1, Math.floor(points.length/24));
+  var step = Math.max(1, Math.floor(points.length/30));
   points.forEach(function(p,i){
     if(i % step !== 0 && i !== points.length-1) return;
     var hit = svgNS('circle', {cx:X(i), cy:Y(p.value), r:10, fill:'transparent', style:'cursor:pointer'});
     hit.addEventListener('pointermove', function(ev){
-      showTip(ev.clientX, ev.clientY, '<div class="tt-title">'+esc(fmtDateShort(p.date))+'</div><div class="tt-row"><span class="k">Остаток</span><b class="num">'+fmtMoney(p.value)+'</b></div>');
+      showTip(ev.clientX, ev.clientY, '<div class="tt-title">'+esc(p.dateLabel||'')+'</div><div class="tt-row"><span class="k">Остаток</span><b class="num">'+fmtMoney(p.value)+'</b></div>');
     });
     hit.addEventListener('pointerleave', hideTip);
     b.svg.appendChild(hit);
@@ -1059,7 +1256,7 @@ function buildLineChart(wrap, points, opts){
 /* ---- Горизонтальный список — структура расходов ---- */
 function buildHBarList(container, items, onClick){
   container.innerHTML = '';
-  if(!items.length){ container.innerHTML = '<div class="empty">Нет расходов за период</div>'; return; }
+  if(!items.length){ container.innerHTML = '<div class="empty">Нет данных за период</div>'; return; }
   var max = items[0].amount || 1;
   var total = items.reduce(function(s,i){return s+i.amount;},0);
   items.forEach(function(it){
@@ -1084,7 +1281,12 @@ function buildHBarList(container, items, onClick){
    ===================================================================== */
 var ICONS = {
   dash:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  pnl:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l5-6 4 3 7-9"/><path d="M15 5h5v5"/></svg>',
+  ddc:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h13M16 8l-3.5-3.5M16 8l-3.5 3.5"/><path d="M21 16H8M8 16l3.5-3.5M8 16l3.5 3.5"/></svg>',
   ops:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  sales:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12l-8 8-9-9V3h8l9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+  goods:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>',
+  debt:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12M6 8l3-3M6 8l3 3"/><path d="M18 16H6M18 16l-3-3M18 16l-3 3"/></svg>',
   cal:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
   rev:'<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',
   plus:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
@@ -1094,10 +1296,26 @@ var ICONS = {
 
 var NAV_ITEMS = [
   {id:'dashboard', label:'Дашборд', icon:ICONS.dash},
+  {id:'pnl', label:'P&L', icon:ICONS.pnl},
+  {id:'ddc', label:'ДДС', icon:ICONS.ddc},
   {id:'operations', label:'Операции', icon:ICONS.ops},
+  {id:'sales', label:'Продажи', icon:ICONS.sales},
+  {id:'goods', label:'Товары', icon:ICONS.goods},
+  {id:'debt', label:'Дебиторка / Кредиторка', icon:ICONS.debt},
   {id:'calendar', label:'Платёжный календарь', icon:ICONS.cal},
   {id:'review', label:'Нужно проверить', icon:ICONS.rev}
 ];
+var PAGE_TITLES = {
+  dashboard:['Дашборд','Состояние бизнеса за 30 секунд'],
+  pnl:['P&L — прибыль и убытки','Экономический результат: выручка → чистая прибыль'],
+  ddc:['ДДС — движение денег','Фактические поступления и списания по счетам'],
+  operations:['Операции','Все фактические поступления и списания — вносятся один раз'],
+  sales:['Продажи','Передача товара клиенту — здесь признаётся выручка'],
+  goods:['Товары','Остаток и средняя себестоимость'],
+  debt:['Дебиторка / Кредиторка','Кто должен нам, кому должны мы'],
+  calendar:['Платёжный календарь','Кому и сколько платить'],
+  review:['Нужно проверить','Возможные дубли, неполные и неопознанные операции']
+};
 
 function renderShell(){
   var app = document.getElementById('app');
@@ -1114,7 +1332,7 @@ function renderShell(){
       '<div class="topbar">'+
         '<div><h1 id="pageTitle"></h1><div class="sub" id="pageSub"></div></div>'+
         '<div class="topbar-spacer"></div>'+
-        '<button class="btn btn-primary" id="addOpBtn">'+ICONS.plus+' Добавить операцию</button>'+
+        '<button class="btn btn-primary" id="addOpBtn">'+ICONS.plus+' Внести операцию</button>'+
       '</div>'+
       '<div class="content" id="content"></div>'+
     '</div>';
@@ -1137,7 +1355,6 @@ function renderNav(){
     return '<a href="#/'+n.id+'" class="'+(STATE.route===n.id?'active':'')+'">'+n.icon+'<span>'+n.label+'</span>'+badge+'</a>';
   }).join('');
 }
-
 function toast(msg){
   var t = document.getElementById('toastRoot');
   t.textContent = msg;
@@ -1145,25 +1362,70 @@ function toast(msg){
   clearTimeout(toast._to);
   toast._to = setTimeout(function(){ t.classList.remove('show'); }, 2600);
 }
-
 function route(){
   var hash = (location.hash || '#/dashboard').replace('#/','');
   var known = NAV_ITEMS.map(function(n){return n.id;});
   STATE.route = known.indexOf(hash)>=0 ? hash : 'dashboard';
   renderNav();
-  var titles = { dashboard:['Дашборд','Состояние бизнеса за 30 секунд'], operations:['Операции','Все приходы и расходы'], calendar:['Платёжный календарь','Кому и сколько платить'], review:['Нужно проверить','Возможные дубли, неполные и неопознанные операции'] };
-  document.getElementById('pageTitle').textContent = titles[STATE.route][0];
-  document.getElementById('pageSub').textContent = titles[STATE.route][1];
+  document.getElementById('pageTitle').textContent = PAGE_TITLES[STATE.route][0];
+  document.getElementById('pageSub').textContent = PAGE_TITLES[STATE.route][1];
   var c = document.getElementById('content');
   if(STATE.route==='dashboard') renderDashboard(c);
+  else if(STATE.route==='pnl') renderPnlPage(c);
+  else if(STATE.route==='ddc') renderDdcPage(c);
   else if(STATE.route==='operations') renderOperations(c);
+  else if(STATE.route==='sales') renderSalesPage(c);
+  else if(STATE.route==='goods') renderGoodsPage(c);
+  else if(STATE.route==='debt') renderDebtPage(c);
   else if(STATE.route==='calendar') renderCalendar(c);
   else if(STATE.route==='review') renderReview(c);
 }
 window.addEventListener('hashchange', route);
 
 /* =====================================================================
-   ШТОРКА (drawer) — «клик по цифре → список операций, из которых она сложилась»
+   ПЕРИОД — общий переключатель на Dashboard / P&L / ДДС / Продажах / Товарах
+   ===================================================================== */
+function renderPeriodBar(container, onChange){
+  var opts = periodOptions(PERIOD.type);
+  container.innerHTML =
+    '<div class="period-bar">'+
+      '<div class="period-nav">'+
+        '<button id="pPrev" title="Предыдущий период">‹</button>'+
+        '<div class="period-label num">'+esc(periodLabel(PERIOD))+'</div>'+
+        '<button id="pNext" title="Следующий период"'+(periodContainsToday(PERIOD)?' disabled':'')+'>›</button>'+
+      '</div>'+
+      '<div class="period-type">'+
+        ['month','quarter','year'].map(function(t){
+          var lbl = t==='month'?'Месяц':t==='quarter'?'Квартал':'Год';
+          return '<button data-t="'+t+'" class="'+(PERIOD.type===t?'active':'')+'">'+lbl+'</button>';
+        }).join('')+
+      '</div>'+
+      '<select class="period-jump" id="pJump">'+opts.map(function(o){return '<option value="'+o.v+'">'+esc(o.label)+'</option>';}).join('')+'</select>'+
+      (periodContainsToday(PERIOD) ? '' : '<button class="btn btn-sm today-btn" id="pToday">Сегодня</button>')+
+    '</div>';
+  document.getElementById('pPrev').addEventListener('click', function(){ PERIOD = shiftPeriod(PERIOD,-1); onChange(); });
+  var nextBtn = document.getElementById('pNext');
+  if(!periodContainsToday(PERIOD)) nextBtn.addEventListener('click', function(){ PERIOD = shiftPeriod(PERIOD,1); onChange(); });
+  container.querySelectorAll('.period-type button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.getAttribute('data-t');
+      PERIOD = { type:t, anchor: t==='month'?startOfMonth(todayDate()): t==='quarter'? new Date(todayDate().getFullYear(), Math.floor(todayDate().getMonth()/3)*3,1) : new Date(todayDate().getFullYear(),0,1) };
+      onChange();
+    });
+  });
+  document.getElementById('pJump').addEventListener('change', function(){
+    PERIOD = { type: PERIOD.type, anchor: parseISO(this.value) };
+    onChange();
+  });
+  var tBtn = document.getElementById('pToday');
+  if(tBtn) tBtn.addEventListener('click', function(){
+    PERIOD = { type: PERIOD.type, anchor: PERIOD.type==='month'?startOfMonth(todayDate()): PERIOD.type==='quarter'? new Date(todayDate().getFullYear(), Math.floor(todayDate().getMonth()/3)*3,1) : new Date(todayDate().getFullYear(),0,1) };
+    onChange();
+  });
+}
+
+/* =====================================================================
+   ШТОРКА (drawer) — «клик по цифре → список операций/продаж, из которых она сложилась»
    ===================================================================== */
 function ensureDrawerDom(){
   var root = document.getElementById('overlayRoot');
@@ -1181,7 +1443,7 @@ function closeDrawer(){
 function openDrawer(cfg){
   ensureDrawerDom();
   var ov = document.getElementById('drawerOverlay'), dr = document.getElementById('drawerEl');
-  var rowsHtml = cfg.rows.length ? cfg.rows.join('') : '<div class="empty">Операций не найдено</div>';
+  var rowsHtml = cfg.rows.length ? cfg.rows.join('') : '<div class="empty">Ничего не найдено</div>';
   dr.innerHTML =
     '<div class="drawer-head">'+
       '<div style="display:flex;align-items:center;justify-content:space-between;">'+
@@ -1216,6 +1478,23 @@ function attachOpRowHandlers(container){
     });
   });
 }
+function saleRowHtml(s){
+  return '<div class="drawer-row" data-sale="'+s.id+'">'+
+    '<div class="main-info">'+
+      '<div class="cp">'+esc(s.counterparty || 'Без клиента')+' · '+esc(s.productName)+'</div>'+
+      '<div class="meta">'+fmtDateShort(s.date)+' · '+s.qty+' шт · себестоимость '+fmtMoney(s.cogs)+'</div>'+
+    '</div>'+
+    '<div class="amt" style="color:var(--success-text)">'+fmtMoney(s.price)+'</div>'+
+  '</div>';
+}
+function attachSaleRowHandlers(container){
+  container.querySelectorAll('[data-sale]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var s = STATE.sales.find(function(x){return x.id===el.getAttribute('data-sale');});
+      if(s){ closeDrawer(); openEditSaleModal(s); }
+    });
+  });
+}
 function paymentRowHtml(p){
   var st = effectiveStatus(p);
   var pillClass = st==='paid'?'pill-good':st==='overdue'?'pill-bad':'pill-warn';
@@ -1235,6 +1514,35 @@ function attachPaymentRowHandlers(container){
       var p = STATE.payments.find(function(x){return x.id===el.getAttribute('data-pay');});
       if(p){ closeDrawer(); openEditPaymentModal(p); }
     });
+  });
+}
+function drawerFromOps(title, eyebrow, ops, sumOverride){
+  var sum = sumOverride != null ? sumOverride : sumOps(ops);
+  var sorted = ops.slice().sort(function(a,b){ return b.date < a.date ? -1 : b.date > a.date ? 1 : 0; });
+  openDrawer({ title:title, eyebrow:eyebrow, sum:sum, rows: sorted.map(opRowHtml), afterRender: attachOpRowHandlers });
+}
+function drawerFromSales(title, eyebrow, sales, sumOverride){
+  var sum = sumOverride != null ? sumOverride : sumBy(sales,'price');
+  var sorted = sales.slice().sort(function(a,b){ return b.date < a.date ? -1 : b.date > a.date ? 1 : 0; });
+  openDrawer({ title:title, eyebrow:eyebrow, sum:sum, rows: sorted.map(saleRowHtml), afterRender: attachSaleRowHandlers });
+}
+function drawerFromPayments(title, eyebrow, list, sumOverride, sumNote){
+  var sum = sumOverride != null ? sumOverride : list.reduce(function(s,p){return s+p.amount;},0);
+  var sorted = list.slice().sort(function(a,b){ return a.dueDate < b.dueDate ? -1 : 1; });
+  openDrawer({ title:title, eyebrow:eyebrow, sum:sum, sumNote:sumNote, rows: sorted.map(paymentRowHtml), afterRender: attachPaymentRowHandlers });
+}
+function drawerMoneyNow(){
+  var today = todayDate();
+  var accRows = ACCOUNTS.map(function(a){
+    var bal = accountBalance(a.id, today);
+    return '<div class="drawer-row"><div class="main-info"><div class="cp">'+esc(a.name)+'</div></div><div class="amt">'+fmtMoney(bal)+'</div></div>';
+  }).join('');
+  var recentOps = STATE.operations.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; }).slice(0, 30).map(opRowHtml);
+  openDrawer({
+    title:'Деньги сейчас', eyebrow:'Остаток по всем счетам', sum: moneyNow(),
+    rows: [ '<div class="eyebrow" style="padding:8px 8px 2px;">По счетам</div>' + accRows,
+      '<div class="eyebrow" style="padding:14px 8px 2px;">Последние операции</div>' ].concat(recentOps),
+    afterRender: attachOpRowHandlers
   });
 }
 
@@ -1264,7 +1572,7 @@ function openModal(title, bodyHtml, onMount){
   ov.classList.add('open'); md.classList.add('open');
 }
 
-/* ---------------- Форма операции (добавление / редактирование) ---------------- */
+/* ---------------- Форма операции (ДДС: добавление / редактирование) ---------------- */
 function operationFormHtml(prefill){
   prefill = prefill || {};
   var type = prefill.type || 'expense';
@@ -1302,17 +1610,15 @@ function readOperationForm(){
     comment: document.getElementById('fComment').value.trim()
   };
 }
-function bindSegToggle(){
-  document.querySelectorAll('#segType button').forEach(function(btn){
+function bindSegToggle(sel){
+  document.querySelectorAll((sel||'#segType')+' button').forEach(function(btn){
     btn.addEventListener('click', function(){
-      document.querySelectorAll('#segType button').forEach(function(b){ b.classList.remove('active','in','out'); });
+      document.querySelectorAll((sel||'#segType')+' button').forEach(function(b){ b.classList.remove('active','in','out'); });
       btn.classList.add('active', btn.getAttribute('data-v')==='income'?'in':'out');
     });
   });
 }
-
 function openAddOperationModal(prefillAi){
-  var tabState = { tab: prefillAi ? 'form' : 'form' };
   function body(){
     return (
       '<div class="tabs">'+
@@ -1324,14 +1630,14 @@ function openAddOperationModal(prefillAi){
       '</div>'+
       '<div id="tabAi" style="display:none">'+
         '<div class="field"><label>Опишите операцию своими словами</label>'+
-          '<div class="ai-box"><textarea id="aiText" placeholder="Например: Сегодня оплатил маркетологу 100000&#10;или: Пришло 350000 от клиента за Evolase"></textarea></div>'+
+          '<div class="ai-box"><textarea id="aiText" placeholder="Например: Заплатил 100000 за Яндекс Директ&#10;или: Пришло 350000 от клиента"></textarea></div>'+
         '</div>'+
         '<div class="form-actions" style="margin-top:10px;"><button class="btn btn-primary" id="aiParseBtn">'+ICONS.sparkle+' Распознать</button></div>'+
         '<div id="aiResult"></div>'+
       '</div>'
     );
   }
-  openModal('Новая операция', body(), function(md){
+  openModal('Внести операцию', body(), function(md){
     bindSegToggle();
     md.querySelectorAll('.tab').forEach(function(t){
       t.addEventListener('click', function(){
@@ -1375,10 +1681,7 @@ function renderAiDraft(draft){
         '<button class="btn btn-primary" id="aiConfirmBtn">Подтвердить</button>'+
       '</div>'+
     '</div>';
-  document.getElementById('aiEditBtn').addEventListener('click', function(){
-    closeModal();
-    openAddOperationModal(draft);
-  });
+  document.getElementById('aiEditBtn').addEventListener('click', function(){ closeModal(); openAddOperationModal(draft); });
   document.getElementById('aiConfirmBtn').addEventListener('click', function(){
     draft.id = uid();
     STATE.operations.push(draft); saveState();
@@ -1403,13 +1706,14 @@ function openEditOperationModal(op){
     document.getElementById('saveEditBtn').addEventListener('click', function(){
       var data = readOperationForm();
       if(!data.amount){ toast('Укажите сумму'); return; }
+      if(data.type!=='income') data.saleId = undefined;
       Object.assign(op, data, { categoryGuessed:false });
       saveState(); closeModal(); toast('Изменения сохранены'); route();
     });
   });
 }
 
-/* ---------------- Форма планового платежа ---------------- */
+/* ---------------- Форма планового платежа (дебиторка/кредиторка) ---------------- */
 function paymentFormHtml(p){
   p = p || {};
   return (
@@ -1423,7 +1727,7 @@ function paymentFormHtml(p){
       '<div class="field"><label>Сумма, ₽</label><input type="number" min="0" step="1" id="pAmount" value="'+(p.amount||'')+'"></div>'+
     '</div>'+
     '<div class="form-grid" style="margin-bottom:12px;">'+
-      '<div class="field"><label>Дата платежа</label><input type="date" id="pDate" value="'+(p.dueDate||toISO(todayDate()))+'"></div>'+
+      '<div class="field"><label>Срок</label><input type="date" id="pDate" value="'+(p.dueDate||toISO(todayDate()))+'"></div>'+
       '<div class="field"><label>Статус</label><select id="pStatus">'+
         '<option value="pending"'+(p.status==='pending'?' selected':'')+'>Ожидает</option>'+
         '<option value="paid"'+(p.status==='paid'?' selected':'')+'>Оплачено</option>'+
@@ -1443,24 +1747,16 @@ function readPaymentForm(){
     purpose: document.getElementById('pPurpose').value.trim()
   };
 }
-function bindSegPToggle(){
-  document.querySelectorAll('#segPType button').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('#segPType button').forEach(function(b){ b.classList.remove('active','in','out'); });
-      btn.classList.add('active', btn.getAttribute('data-v')==='income'?'in':'out');
-    });
-  });
-}
 function openAddPaymentModal(){
-  var body = paymentFormHtml({}) + '<div class="form-actions"><button class="btn" id="cancelP">Отмена</button><button class="btn btn-primary" id="savePBtn">Добавить в календарь</button></div>';
-  openModal('Новый плановый платёж', body, function(){
-    bindSegPToggle();
+  var body = paymentFormHtml({}) + '<div class="form-actions"><button class="btn" id="cancelP">Отмена</button><button class="btn btn-primary" id="savePBtn">Добавить</button></div>';
+  openModal('Новая запись — дебиторка/кредиторка', body, function(){
+    bindSegToggle('#segPType');
     document.getElementById('cancelP').addEventListener('click', closeModal);
     document.getElementById('savePBtn').addEventListener('click', function(){
       var data = readPaymentForm();
       if(!data.amount || !data.party){ toast('Заполните контрагента и сумму'); return; }
-      data.id = uid(); data.linkedOpId = null;
-      STATE.payments.push(data); saveState(); closeModal(); toast('Платёж добавлен'); route();
+      data.id = uid();
+      STATE.payments.push(data); saveState(); closeModal(); toast('Запись добавлена'); route();
     });
   });
 }
@@ -1473,12 +1769,12 @@ function openEditPaymentModal(p){
         '<button class="btn btn-primary" id="savePEditBtn">Сохранить</button>'+
       '</div>'+
     '</div>';
-  openModal('Платёж — '+esc(p.party), body, function(){
-    bindSegPToggle();
+  openModal((p.type==='income'?'Дебиторка':'Кредиторка')+' — '+esc(p.party), body, function(){
+    bindSegToggle('#segPType');
     document.getElementById('delPBtn').addEventListener('click', function(){
-      if(confirm('Удалить платёж из календаря?')){
+      if(confirm('Удалить запись?')){
         STATE.payments = STATE.payments.filter(function(x){return x.id!==p.id;});
-        saveState(); closeModal(); toast('Платёж удалён'); route();
+        saveState(); closeModal(); toast('Запись удалена'); route();
       }
     });
     var mpb = document.getElementById('markPaidBtn');
@@ -1494,129 +1790,445 @@ function openEditPaymentModal(p){
   });
 }
 
-/* =====================================================================
-   ГЛАВНЫЙ ЭКРАН — «Дашборд»
-   ===================================================================== */
-function drawerFromOps(title, eyebrow, ops, sumOverride){
-  var sum = sumOverride != null ? sumOverride : sumOps(ops);
-  var sorted = ops.slice().sort(function(a,b){ return b.date < a.date ? -1 : b.date > a.date ? 1 : 0; });
-  openDrawer({ title:title, eyebrow:eyebrow, sum:sum, rows: sorted.map(opRowHtml), afterRender: attachOpRowHandlers });
+/* ---------------- Товар: подсказка остатка/себестоимости под полем ---------------- */
+function productDatalistHtml(){
+  return '<datalist id="productDatalist">'+STATE.products.map(function(p){return '<option value="'+esc(p.name)+'">';}).join('')+'</datalist>';
 }
-function drawerFromPayments(title, eyebrow, list, sumOverride, sumNote){
-  var sum = sumOverride != null ? sumOverride : list.reduce(function(s,p){return s+p.amount;},0);
-  var sorted = list.slice().sort(function(a,b){ return a.dueDate < b.dueDate ? -1 : 1; });
-  openDrawer({ title:title, eyebrow:eyebrow, sum:sum, sumNote:sumNote, rows: sorted.map(paymentRowHtml), afterRender: attachPaymentRowHandlers });
+function bindProductHint(inputId, hintId){
+  var input = document.getElementById(inputId), hint = document.getElementById(hintId);
+  function refresh(){
+    var p = findProductByName(input.value);
+    hint.textContent = p ? ('На складе: '+p.qty+' шт · текущая себестоимость ≈ '+fmtMoney(p.avgCost)+'/шт') : 'Новый товар — будет добавлен в справочник';
+  }
+  input.addEventListener('input', refresh);
+  refresh();
 }
-function drawerMoneyNow(){
-  var today = todayDate();
-  var accRows = ACCOUNTS.map(function(a){
-    var bal = accountBalance(a.id, today);
-    return '<div class="drawer-row"><div class="main-info"><div class="cp">'+esc(a.name)+'</div></div><div class="amt">'+fmtMoney(bal)+'</div></div>';
-  }).join('');
-  var recentOps = STATE.operations.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; }).slice(0, 30).map(opRowHtml);
-  openDrawer({
-    title:'Деньги сейчас', eyebrow:'Остаток по всем счетам', sum: moneyNow(),
-    rows: [ '<div class="eyebrow" style="padding:8px 8px 2px;">По счетам</div>', accRows,
-      '<div class="eyebrow" style="padding:14px 8px 2px;">Последние операции</div>' ].concat(recentOps),
-    afterRender: attachOpRowHandlers
+
+/* ---------------- Форма «Оформить продажу» ---------------- */
+function saleFormHtml(prefill){
+  prefill = prefill || {};
+  return (
+    productDatalistHtml()+
+    '<div class="form-grid" style="margin-bottom:12px;">'+
+      '<div class="field"><label>Дата передачи товара</label><input type="date" id="sDate" value="'+(prefill.date||toISO(todayDate()))+'"></div>'+
+      '<div class="field"><label>Клиент</label><input type="text" id="sCustomer" value="'+esc(prefill.counterparty||'')+'" placeholder="Контрагент"></div>'+
+    '</div>'+
+    '<div class="form-grid" style="margin-bottom:4px;">'+
+      '<div class="field"><label>Товар</label><input type="text" id="sProduct" list="productDatalist" value="'+esc(prefill.productName||'')+'" placeholder="Название товара"></div>'+
+      '<div class="field"><label>Количество, шт</label><input type="number" min="1" step="1" id="sQty" value="'+(prefill.qty||1)+'"></div>'+
+    '</div>'+
+    '<div class="field-hint" id="sProductHint" style="margin-bottom:12px;"></div>'+
+    '<div class="form-grid" style="margin-bottom:12px;">'+
+      '<div class="field"><label>Цена продажи, ₽ (выручка)</label><input type="number" min="0" step="1" id="sPrice" value="'+(prefill.price||'')+'"></div>'+
+      '<div class="field"><label>Себестоимость (авто)</label><input type="text" id="sCogsPreview" value="" disabled></div>'+
+    '</div>'+
+    '<label class="checkline"><input type="checkbox" id="sPayNow"'+(prefill._payNow?' checked':'')+'> Получена оплата сейчас?</label>'+
+    '<div class="subform-box" id="sPayBox" style="display:'+(prefill._payNow?'':'none')+';margin-bottom:12px;">'+
+      '<div class="form-grid">'+
+        '<div class="field"><label>Сумма оплаты, ₽</label><input type="number" min="0" step="1" id="sPaidAmount" value=""></div>'+
+        '<div class="field"><label>Счёт</label><select id="sAccount">'+ACCOUNTS.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>';}).join('')+'</select></div>'+
+      '</div>'+
+      '<div class="field-hint">По умолчанию — полная сумма. Если клиент доплачивает остаток по ранее внесённой предоплате — впишите только сумму доплаты.</div>'+
+    '</div>'+
+    '<div class="field" style="margin-top:4px;"><label>Комментарий</label><textarea id="sComment" placeholder="Необязательно">'+esc(prefill.comment||'')+'</textarea></div>'
+  );
+}
+function bindSaleFormEvents(){
+  bindProductHint('sProduct','sProductHint');
+  function refreshCogs(){
+    var p = findProductByName(document.getElementById('sProduct').value);
+    var qty = Math.max(0, parseFloat(document.getElementById('sQty').value)||0);
+    document.getElementById('sCogsPreview').value = p ? fmtMoney(Math.round(qty*p.avgCost)) : '—';
+  }
+  document.getElementById('sProduct').addEventListener('input', refreshCogs);
+  document.getElementById('sQty').addEventListener('input', refreshCogs);
+  refreshCogs();
+  var payChk = document.getElementById('sPayNow'), payBox = document.getElementById('sPayBox');
+  payChk.addEventListener('change', function(){
+    payBox.style.display = payChk.checked ? '' : 'none';
+    if(payChk.checked && !document.getElementById('sPaidAmount').value){
+      document.getElementById('sPaidAmount').value = document.getElementById('sPrice').value || '';
+    }
+  });
+  document.getElementById('sPrice').addEventListener('input', function(){
+    if(payChk.checked && document.getElementById('sPaidAmount').dataset.touched!=='1'){
+      document.getElementById('sPaidAmount').value = this.value;
+    }
+  });
+  document.getElementById('sPaidAmount').addEventListener('input', function(){ this.dataset.touched='1'; });
+}
+function readSaleForm(){
+  var payChk = document.getElementById('sPayNow');
+  return {
+    date: document.getElementById('sDate').value || toISO(todayDate()),
+    counterparty: document.getElementById('sCustomer').value.trim(),
+    productName: document.getElementById('sProduct').value.trim(),
+    qty: Math.max(1, Math.round(parseFloat(document.getElementById('sQty').value)||1)),
+    price: Math.max(0, Math.round(parseFloat(document.getElementById('sPrice').value)||0)),
+    comment: document.getElementById('sComment').value.trim(),
+    payNow: payChk.checked,
+    paidAmount: Math.max(0, Math.round(parseFloat(document.getElementById('sPaidAmount').value)||0)),
+    account: document.getElementById('sAccount') ? document.getElementById('sAccount').value : 'main'
+  };
+}
+function openAddSaleModal(){
+  var body = saleFormHtml({}) + '<div class="form-actions"><button class="btn" id="cancelS">Отмена</button><button class="btn btn-primary" id="saveSBtn">Сохранить продажу</button></div>';
+  openModal('Оформить продажу', body, function(){
+    bindSaleFormEvents();
+    document.getElementById('cancelS').addEventListener('click', closeModal);
+    document.getElementById('saveSBtn').addEventListener('click', function(){
+      var d = readSaleForm();
+      if(!d.productName){ toast('Укажите товар'); return; }
+      if(!d.price){ toast('Укажите цену продажи'); return; }
+      recordSale(d);
+      closeModal(); toast('Продажа оформлена'); route();
+    });
+  });
+}
+function openEditSaleModal(sale){
+  var body = saleFormHtml(Object.assign({}, sale, { _payNow:false })) +
+    '<div class="form-actions" style="justify-content:space-between;">'+
+      '<button class="btn btn-danger" id="delSBtn">Удалить продажу</button>'+
+      '<div style="display:flex;gap:8px;"><button class="btn" id="cancelS2">Отмена</button><button class="btn btn-primary" id="saveSEditBtn">Сохранить</button></div>'+
+    '</div>';
+  openModal('Продажа от '+fmtDateShort(sale.date), body, function(){
+    bindSaleFormEvents();
+    document.getElementById('delSBtn').addEventListener('click', function(){
+      if(confirm('Удалить продажу? Себестоимость и выручка по ней пропадут из P&L, товар вернётся на остаток. Связанная оплата (если была) останется в Операциях.')){
+        deleteSale(sale.id); closeModal(); toast('Продажа удалена'); route();
+      }
+    });
+    document.getElementById('saveSEditBtn').addEventListener('click', function(){
+      var d = readSaleForm();
+      if(!d.productName || !d.price){ toast('Заполните товар и цену'); return; }
+      // возвращаем старое количество на остаток, затем списываем новое — так остаток и себестоимость остаются верными
+      var oldProduct = findProduct(sale.productId);
+      if(oldProduct) oldProduct.qty += sale.qty;
+      var p = findOrCreateProduct(d.productName);
+      var newCogs = Math.round(d.qty * p.avgCost);
+      p.qty -= d.qty;
+      Object.assign(sale, { date:d.date, counterparty:d.counterparty, productId:p.id, productName:p.name, qty:d.qty, price:d.price, cogs:newCogs, comment:d.comment });
+      saveState(); closeModal(); toast('Изменения сохранены'); route();
+    });
   });
 }
 
-function renderDashboard(root){
-  var today = todayDate();
-  var r = currentMonthRange();
-  var pnl = currentMonthPnl();
-  var prevPnl = prevMonthPnl();
-  var mIncome = monthIncome(), mExpense = monthExpense();
-  var receivables = receivablesTotal(), payables = payablesTotal();
-  var pay7 = paymentsWithin(7), pay30 = paymentsWithin(30);
-  var pay7expense = paymentsSum(pay7,'expense'), pay7income = paymentsSum(pay7,'income');
-  var pay30expense = paymentsSum(pay30,'expense'), pay30income = paymentsSum(pay30,'income');
-
-  function delta(cur, prev){
-    if(!prev) return '';
-    var d = cur - prev, pct = Math.round(Math.abs(d)/Math.max(1,Math.abs(prev))*100);
-    var cls = d>=0 ? 'delta-up' : 'delta-down';
-    return '<span class="'+cls+'">'+(d>=0?'▲':'▼')+' '+pct+'%</span> к пред. месяцу';
+/* ---------------- Форма «Приход товара» ---------------- */
+function stockFormHtml(){
+  return (
+    productDatalistHtml()+
+    '<div class="form-grid" style="margin-bottom:12px;">'+
+      '<div class="field"><label>Дата</label><input type="date" id="rDate" value="'+toISO(todayDate())+'"></div>'+
+      '<div class="field"><label>Поставщик</label><input type="text" id="rSupplier" placeholder="Контрагент"></div>'+
+    '</div>'+
+    '<div class="form-grid" style="margin-bottom:4px;">'+
+      '<div class="field"><label>Товар</label><input type="text" id="rProduct" list="productDatalist" placeholder="Название товара"></div>'+
+      '<div class="field"><label>Количество, шт</label><input type="number" min="1" step="1" id="rQty" value="1"></div>'+
+    '</div>'+
+    '<div class="field-hint" id="rProductHint" style="margin-bottom:12px;"></div>'+
+    '<div class="form-grid" style="margin-bottom:12px;">'+
+      '<div class="field"><label>Стоимость партии, ₽</label><input type="number" min="0" step="1" id="rCost" value=""></div>'+
+      '<div class="field"><label>Новая себестоимость/шт (авто)</label><input type="text" id="rAvgPreview" disabled></div>'+
+    '</div>'+
+    '<label class="checkline"><input type="checkbox" id="rPayNow" checked> Оплатили сразу?</label>'+
+    '<div class="subform-box" id="rPayBox" style="margin-bottom:12px;">'+
+      '<div class="form-grid">'+
+        '<div class="field"><label>Сумма оплаты, ₽</label><input type="number" min="0" step="1" id="rPaidAmount" value=""></div>'+
+        '<div class="field"><label>Счёт</label><select id="rAccount">'+ACCOUNTS.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>';}).join('')+'</select></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="field" style="margin-top:4px;"><label>Комментарий</label><textarea id="rComment" placeholder="Необязательно"></textarea></div>'
+  );
+}
+function bindStockFormEvents(){
+  bindProductHint('rProduct','rProductHint');
+  function refreshAvg(){
+    var p = findProductByName(document.getElementById('rProduct').value);
+    var qty = Math.max(0, parseFloat(document.getElementById('rQty').value)||0);
+    var cost = Math.max(0, parseFloat(document.getElementById('rCost').value)||0);
+    var curQty = p?p.qty:0, curAvg = p?p.avgCost:0;
+    var newQty = curQty+qty;
+    var newAvg = newQty>0 ? Math.round((curQty*curAvg+cost)/newQty) : 0;
+    document.getElementById('rAvgPreview').value = newQty>0 ? fmtMoney(newAvg)+'/шт' : '—';
   }
+  ['rProduct','rQty','rCost'].forEach(function(id){ document.getElementById(id).addEventListener('input', refreshAvg); });
+  refreshAvg();
+  var payChk = document.getElementById('rPayNow'), payBox = document.getElementById('rPayBox');
+  payChk.addEventListener('change', function(){ payBox.style.display = payChk.checked ? '' : 'none'; });
+  document.getElementById('rCost').addEventListener('input', function(){
+    if(payChk.checked && document.getElementById('rPaidAmount').dataset.touched!=='1') document.getElementById('rPaidAmount').value = this.value;
+  });
+  document.getElementById('rPaidAmount').addEventListener('input', function(){ this.dataset.touched='1'; });
+}
+function openAddStockModal(){
+  var body = stockFormHtml() + '<div class="form-actions"><button class="btn" id="cancelR">Отмена</button><button class="btn btn-primary" id="saveRBtn">Сохранить приход</button></div>';
+  openModal('Приход товара', body, function(){
+    bindStockFormEvents();
+    document.getElementById('cancelR').addEventListener('click', closeModal);
+    document.getElementById('saveRBtn').addEventListener('click', function(){
+      var productName = document.getElementById('rProduct').value.trim();
+      var qty = Math.max(1, Math.round(parseFloat(document.getElementById('rQty').value)||1));
+      var totalCost = Math.max(0, Math.round(parseFloat(document.getElementById('rCost').value)||0));
+      if(!productName){ toast('Укажите товар'); return; }
+      if(!totalCost){ toast('Укажите стоимость партии'); return; }
+      var payNow = document.getElementById('rPayNow').checked;
+      receiveStock({
+        productName: productName, qty: qty, totalCost: totalCost,
+        date: document.getElementById('rDate').value || toISO(todayDate()),
+        supplier: document.getElementById('rSupplier').value.trim(),
+        comment: document.getElementById('rComment').value.trim(),
+        payNow: payNow,
+        paidAmount: Math.max(0, Math.round(parseFloat(document.getElementById('rPaidAmount').value)||totalCost)),
+        account: document.getElementById('rAccount').value
+      });
+      closeModal(); toast('Приход товара сохранён'); route();
+    });
+  });
+}
 
-  root.innerHTML =
-    '<div class="grid-kpi" id="kpiGrid"></div>'+
+/* =====================================================================
+   ГЛАВНЫЙ ЭКРАН — «Дашборд»
+   ===================================================================== */
+function deltaHtml(cur, prev){
+  if(!prev) return '<span class="kpi-hint">Открыть →</span>';
+  var d = cur - prev, pct = Math.round(Math.abs(d)/Math.max(1,Math.abs(prev))*100);
+  var cls = d>=0 ? 'delta-up' : 'delta-down';
+  return '<span class="'+cls+'">'+(d>=0?'▲':'▼')+' '+pct+'%</span> к пред. периоду<span class="kpi-hint">Открыть →</span>';
+}
+function kpiTileHtml(k){
+  return '<button class="kpi" data-kpi>'+
+    '<div class="kpi-label">'+esc(k.label)+(k.info?'<span class="info-dot" title="'+esc(k.info)+'">i</span>':'')+'</div>'+
+    '<div class="kpi-value num'+(k.value<0?' neg':'')+'">'+fmtMoney(k.value)+(k.pctNote?'<span class="stmt-pct">'+esc(k.pctNote)+'</span>':'')+'</div>'+
+    '<div class="kpi-sub">'+(k.sub||'')+'</div>'+
+  '</button>';
+}
+function mountKpis(container, kpis){
+  container.innerHTML = kpis.map(kpiTileHtml).join('');
+  Array.from(container.querySelectorAll('[data-kpi]')).forEach(function(el,i){ el.addEventListener('click', kpis[i].onClick); });
+}
+
+function renderDashboard(root){
+  root.innerHTML = '<div id="periodBar"></div><div id="dashBody"></div>';
+  renderPeriodBar(document.getElementById('periodBar'), function(){ renderDashboard(document.getElementById('content')); });
+  var body = document.getElementById('dashBody');
+  var today = todayDate();
+  var r = periodRange(PERIOD);
+  var fromIso = toISO(r.from), toIso2 = toISO(r.to);
+  var pnl = pnlForRange(fromIso, toIso2);
+  var cf = cashFlowForRange(fromIso, toIso2);
+  var prevP = shiftPeriod(PERIOD,-1); var prevR = periodRange(prevP);
+  var prevPnl = pnlForRange(toISO(prevR.from), toISO(prevR.to));
+  var prevCf = cashFlowForRange(toISO(prevR.from), toISO(prevR.to));
+
+  var receivables = receivablesTotal(), payables = payablesTotal();
+  var pay7 = paymentsWithin(7);
+  var pay7expense = paymentsSum(pay7,'expense'), pay7income = paymentsSum(pay7,'income');
+  var stockVal = stockValueNow();
+
+  body.innerHTML =
+    '<div class="block-title"><h2>Состояние сейчас</h2><span class="block-hint">не зависит от выбранного периода</span></div>'+
+    '<div class="grid-kpi" id="kpiNow"></div>'+
+    '<div class="block-title"><h2>Результат за период</h2><span class="block-hint">'+esc(periodLabel(PERIOD))+'</span></div>'+
+    '<div class="grid-kpi" id="kpiPeriod"></div>'+
     '<div class="section-title"><h2>Графики</h2><div class="hint">Наведите на точку, чтобы увидеть значение</div></div>'+
     '<div class="grid-charts" id="chartsGrid">'+
-      '<div class="card chart-card"><div class="chart-head"><h3>Выручка по месяцам</h3></div><div id="chRevenue" class="chart-svg-wrap"></div></div>'+
-      '<div class="card chart-card"><div class="chart-head"><h3>Прибыль по месяцам</h3></div>'+
+      '<div class="card chart-card"><div class="chart-head"><h3>Выручка</h3></div><div id="chRevenue" class="chart-svg-wrap"></div></div>'+
+      '<div class="card chart-card"><div class="chart-head"><h3>Операционная прибыль</h3></div>'+
         '<div class="legend"><span class="legend-item"><span class="legend-swatch" style="background:var(--good)"></span>Прибыль</span><span class="legend-item"><span class="legend-swatch" style="background:var(--critical)"></span>Убыток</span></div>'+
         '<div id="chProfit" class="chart-svg-wrap"></div></div>'+
       '<div class="card chart-card"><div class="chart-head"><h3>Поступления / Списания</h3></div>'+
         '<div class="legend"><span class="legend-item"><span class="legend-swatch" style="background:var(--series-income)"></span>Поступления</span><span class="legend-item"><span class="legend-swatch" style="background:var(--series-expense)"></span>Списания</span></div>'+
         '<div id="chFlow" class="chart-svg-wrap"></div></div>'+
-      '<div class="card chart-card"><div class="chart-head"><h3>Структура расходов</h3><div class="chart-total num">за '+monthLabel(today)+'</div></div><div id="chExpenseStruct"></div></div>'+
-      '<div class="card chart-card" style="grid-column:1 / -1;"><div class="chart-head"><h3>Динамика остатка денег</h3></div><div id="chCash" class="chart-svg-wrap"></div></div>'+
+      '<div class="card chart-card"><div class="chart-head"><h3>Структура операционных расходов</h3></div><div id="chExpenseStruct"></div></div>'+
     '</div>';
 
-  var kpis = [
-    { label:'Деньги сейчас', value: moneyNow(), sub:ACCOUNTS.map(function(a){return a.name+': '+fmtCompact(accountBalance(a.id, today));}).join(' · '),
+  var kpisNow = [
+    { label:'Деньги сейчас', value: moneyNow(), sub:ACCOUNTS.map(function(a){return a.name+': '+fmtCompact(accountBalance(a.id, today));}).join(' · ')+'<span class="kpi-hint">Открыть →</span>',
       onClick:function(){ drawerMoneyNow(); } },
-    { label:'Поступления за месяц', value: mIncome, sub: delta(mIncome, prevPnl.revenue),
-      onClick:function(){ drawerFromOps('Поступления за '+monthLabel(today), 'Все приходы текущего месяца', opsInRange(r.from,r.to,'income'), mIncome); } },
-    { label:'Расходы за месяц', value: mExpense, sub: delta(mExpense, prevPnl.totalExpense),
-      onClick:function(){ drawerFromOps('Расходы за '+monthLabel(today), 'Все списания текущего месяца', opsInRange(r.from,r.to,'expense'), mExpense); } },
-    { label:'Валовая прибыль', value: pnl.gross, info:'Выручка минус себестоимость (закупка оборудования, расходники, логистика)', sub: delta(pnl.gross, prevPnl.gross),
-      onClick:function(){ drawerFromOps('Валовая прибыль', 'Выручка − себестоимость (закупка, расходники, логистика)', opsInRange(r.from,r.to,'income').concat(opsInRange(r.from,r.to,'expense').filter(function(o){return catGroup(o.category)==='cogs';})), pnl.gross); } },
-    { label:'Операционная прибыль', value: pnl.operating, info:'Валовая прибыль минус операционные расходы (маркетинг, зарплаты, аренда, комиссии, прочее). Без учёта налогов и процентов по кредитам.', sub: delta(pnl.operating, prevPnl.operating),
-      onClick:function(){ drawerFromOps('Операционная прибыль', 'Валовая прибыль − операционные расходы', opsInRange(r.from,r.to,'income').concat(opsInRange(r.from,r.to,'expense').filter(function(o){return catGroup(o.category)!=='below';})), pnl.operating); } },
-    { label:'Дебиторская задолженность', value: receivables, sub: 'Нам должны клиенты',
-      onClick:function(){ drawerFromPayments('Дебиторская задолженность', 'Ожидаемые поступления от клиентов', STATE.payments.filter(function(p){return p.type==='income' && p.status!=='paid';})); } },
-    { label:'Кредиторская задолженность', value: payables, sub: 'Мы должны поставщикам и партнёрам',
-      onClick:function(){ drawerFromPayments('Кредиторская задолженность', 'Наши обязательства к оплате', STATE.payments.filter(function(p){return p.type==='expense' && p.status!=='paid';})); } },
-    { label:'Платежи ближайшие 7 дней', value: pay7expense, sub: (pay7income? '+ '+fmtCompact(pay7income)+' к получению':'к оплате, включая просроченные'),
-      onClick:function(){ drawerFromPayments('Платежи в ближайшие 7 дней', 'Нужно оплатить (включая просроченные)', pay7, pay7expense, pay7income? 'Из них ожидаем от клиентов: <b class="num">+'+fmtMoney(pay7income)+'</b>':''); } },
-    { label:'Платежи ближайшие 30 дней', value: pay30expense, sub: (pay30income? '+ '+fmtCompact(pay30income)+' к получению':'к оплате, включая просроченные'),
-      onClick:function(){ drawerFromPayments('Платежи в ближайшие 30 дней', 'Нужно оплатить (включая просроченные)', pay30, pay30expense, pay30income? 'Из них ожидаем от клиентов: <b class="num">+'+fmtMoney(pay30income)+'</b>':''); } }
+    { label:'Дебиторская задолженность', value: receivables, sub:'Нам должны клиенты<span class="kpi-hint">Открыть →</span>',
+      onClick:function(){ drawerFromPayments('Дебиторская задолженность', 'Ожидаемые поступления', STATE.payments.filter(function(p){return p.type==='income'&&p.status!=='paid';})); } },
+    { label:'Кредиторская задолженность', value: payables, sub:'Мы должны поставщикам и партнёрам<span class="kpi-hint">Открыть →</span>',
+      onClick:function(){ drawerFromPayments('Кредиторская задолженность', 'Наши обязательства к оплате', STATE.payments.filter(function(p){return p.type==='expense'&&p.status!=='paid';})); } },
+    { label:'Стоимость товарного остатка', value: stockVal, sub:STATE.products.length+' наименований на складе<span class="kpi-hint">Открыть →</span>',
+      onClick:function(){ location.hash = '#/goods'; } },
+    { label:'К оплате ближайшие 7 дней', value: pay7expense, sub:(pay7income? '+ '+fmtCompact(pay7income)+' к получению':'включая просроченные')+'<span class="kpi-hint">Открыть →</span>',
+      onClick:function(){ drawerFromPayments('Платежи в ближайшие 7 дней', 'Нужно оплатить', pay7, pay7expense, pay7income? 'Из них ожидаем от клиентов: <b class="num">+'+fmtMoney(pay7income)+'</b>':''); } }
   ];
-  document.getElementById('kpiGrid').innerHTML = kpis.map(function(k){
-    return '<button class="kpi" data-kpi>'+
-      '<div class="kpi-label">'+esc(k.label)+(k.info?'<span class="info-dot" title="'+esc(k.info)+'">i</span>':'')+'</div>'+
-      '<div class="kpi-value num'+(k.value<0?' neg':'')+'">'+fmtMoney(k.value)+'</div>'+
-      '<div class="kpi-sub">'+(k.sub||'')+'<span class="kpi-hint">Открыть →</span></div>'+
-    '</button>';
-  }).join('');
-  Array.from(document.querySelectorAll('#kpiGrid [data-kpi]')).forEach(function(el,i){ el.addEventListener('click', kpis[i].onClick); });
+  mountKpis(document.getElementById('kpiNow'), kpisNow);
 
-  // --- графики ---
-  var series = monthlySeries(7);
-  buildBarChart(document.getElementById('chRevenue'), series.map(function(s){return {label:s.label, shortLabel:s.shortLabel, value:s.revenue, from:s.from, to:s.to};}), {
-    onClick:function(p){ drawerFromOps('Выручка — '+p.label, 'Продажи оборудования и прочие поступления', opsInRange(p.from,p.to,'income')); }
+  var kpisPeriod = [
+    { label:'Выручка', value: pnl.revenue, info:'Сумма оформленных продаж (передач товара) за период — не зависит от того, когда пришли деньги', sub: deltaHtml(pnl.revenue, prevPnl.revenue),
+      onClick:function(){ drawerFromSales('Выручка — '+periodLabel(PERIOD), 'Оформленные продажи за период', salesInRange(fromIso,toIso2)); } },
+    { label:'Поступления', value: cf.inc, info:'Деньги, реально поступившие на счета за период (ДДС)', sub: deltaHtml(cf.inc, prevCf.inc),
+      onClick:function(){ drawerFromOps('Поступления — '+periodLabel(PERIOD), 'Приходные операции за период', cf.incomeOps, cf.inc); } },
+    { label:'Расходы', value: cf.exp, info:'Деньги, реально списанные со счетов за период (ДДС)', sub: deltaHtml(cf.exp, prevCf.exp),
+      onClick:function(){ drawerFromOps('Расходы — '+periodLabel(PERIOD), 'Расходные операции за период', cf.expenseOps, cf.exp); } },
+    { label:'Валовая прибыль', value: pnl.gross, pctNote:'маржа '+fmtPct(pnl.grossPct), info:'Выручка минус себестоимость проданного товара', sub: deltaHtml(pnl.gross, prevPnl.gross),
+      onClick:function(){ location.hash='#/pnl'; } },
+    { label:'Операционная прибыль', value: pnl.operating, info:'Валовая прибыль минус операционные расходы (маркетинг, зарплаты, аренда, логистика, банк, прочее)', sub: deltaHtml(pnl.operating, prevPnl.operating),
+      onClick:function(){ location.hash='#/pnl'; } },
+    { label:'Чистая прибыль', value: pnl.net, pctNote:'рентаб. '+fmtPct(pnl.netPct), info:'Операционная прибыль минус налоги и проценты по кредитам', sub: deltaHtml(pnl.net, prevPnl.net),
+      onClick:function(){ location.hash='#/pnl'; } }
+  ];
+  mountKpis(document.getElementById('kpiPeriod'), kpisPeriod);
+
+  var pts = periodPoints(PERIOD);
+  buildBarChart(document.getElementById('chRevenue'), pts.map(function(p){ return {label:p.label, shortLabel:p.shortLabel, value:p.revenue, from:p.from, to:p.to}; }), {
+    onClick:function(p){ drawerFromSales('Выручка — '+p.label, 'Продажи за период', salesInRange(p.from,p.to)); }
   });
-  buildDivergingBarChart(document.getElementById('chProfit'), series.map(function(s){return {label:s.label, shortLabel:s.shortLabel, value:s.operating, from:s.from, to:s.to};}), {
-    onClick:function(p){ drawerFromOps('Операционная прибыль — '+p.label, 'Доходы и операционные расходы за месяц', opsInRange(p.from,p.to,'income').concat(opsInRange(p.from,p.to,'expense').filter(function(o){return catGroup(o.category)!=='below';})), p.value); }
+  buildDivergingBarChart(document.getElementById('chProfit'), pts.map(function(p){ return {label:p.label, shortLabel:p.shortLabel, value:p.operating, from:p.from, to:p.to}; }), {
+    onClick:function(p){ location.hash='#/pnl'; }
   });
-  buildGroupedBarChart(document.getElementById('chFlow'), series.map(function(s){return {label:s.label, shortLabel:s.shortLabel, a:s.revenue, bv:s.expense, from:s.from, to:s.to};}), {
-    onClick:function(p){ drawerFromOps('Поступления и списания — '+p.label, 'Все операции месяца (сумма — чистый денежный поток)', opsInRange(p.from,p.to), p.a - p.bv); }
+  buildGroupedBarChart(document.getElementById('chFlow'), pts.map(function(p){ return {label:p.label, shortLabel:p.shortLabel, a:p.cashIn, bv:p.cashOut, from:p.from, to:p.to}; }), {
+    onClick:function(p){ drawerFromOps('Поступления и списания — '+p.label, 'Все операции (сумма — чистый поток)', opsInRange(p.from,p.to), p.a-p.bv); }
   });
-  buildLineChart(document.getElementById('chCash'), cashTrend(7), {});
-  var expStruct = expenseByCategory(r.from, r.to);
+  var expStruct = opexByCategory(fromIso, toIso2);
   buildHBarList(document.getElementById('chExpenseStruct'), expStruct, function(it){
-    drawerFromOps(catName(it.id)+' — '+monthLabel(today), 'Операции, из которых сложилась сумма', opsInRange(r.from,r.to,'expense').filter(function(o){return o.category===it.id;}));
+    drawerFromOps(catName(it.id)+' — '+periodLabel(PERIOD), 'Операции, из которых сложилась сумма', opsInRange(fromIso,toIso2,'expense').filter(function(o){return o.category===it.id;}));
   });
 }
 
 /* =====================================================================
-   ОПЕРАЦИИ
+   P&L — ПРИБЫЛЬ И УБЫТКИ
    ===================================================================== */
-var opsFilter = { q:'', type:'', category:'', account:'', period:'all' };
+function stmtRow(cfg){
+  return '<div class="stmt-row'+(cfg.cls?(' '+cfg.cls):'')+'" '+(cfg.onClick?'data-act':'')+'>'+
+    '<div class="stmt-label">'+esc(cfg.label)+'</div>'+
+    '<div class="stmt-value" style="'+(cfg.color?('color:'+cfg.color):'')+'">'+cfg.valueHtml+'</div>'+
+  '</div>';
+}
+function renderPnlPage(root){
+  root.innerHTML = '<div id="periodBar"></div><div id="pnlBody"></div>';
+  renderPeriodBar(document.getElementById('periodBar'), function(){ renderPnlPage(document.getElementById('content')); });
+  var r = periodRange(PERIOD), fromIso = toISO(r.from), toIso2 = toISO(r.to);
+  var pnl = pnlForRange(fromIso, toIso2);
+  var prevP = shiftPeriod(PERIOD,-1), prevR = periodRange(prevP);
+  var prevPnl = pnlForRange(toISO(prevR.from), toISO(prevR.to));
+  var sales = salesInRange(fromIso, toIso2);
+  var expOps = opsInRange(fromIso, toIso2, 'expense');
+
+  var opexLines = [
+    {key:'marketing', label:'Маркетинг'}, {key:'salaries', label:'Зарплаты'}, {key:'rent', label:'Аренда'},
+    {key:'logistics', label:'Логистика'}, {key:'bank', label:'Банковские комиссии'}, {key:'other', label:'Прочие операционные расходы'}
+  ];
+  var actions = [];
+  function row(label, value, cls, color, onClick, pct){
+    var id = 'r'+actions.length;
+    actions.push(onClick);
+    return '<div class="stmt-row'+(cls?(' '+cls):'')+'" data-ract="'+ (actions.length-1) +'">'+
+      '<div class="'+(cls==='sub'?'stmt-sub-label':'stmt-label')+'">'+esc(label)+'</div>'+
+      '<div class="stmt-value" style="'+(color?('color:'+color):'')+'">'+fmtMoney(value)+(pct!=null?'<span class="stmt-pct">'+fmtPct(pct)+'</span>':'')+'</div>'+
+    '</div>';
+  }
+
+  var html = '<div class="stmt">';
+  html += row('Выручка', pnl.revenue, '', null, function(){ drawerFromSales('Выручка', 'Оформленные продажи за '+periodLabel(PERIOD), sales); });
+  html += row('Себестоимость проданного', -pnl.cogs, '', null, function(){ drawerFromSales('Себестоимость проданного', 'Списанная себестоимость по продажам за '+periodLabel(PERIOD), sales, pnl.cogs); });
+  html += row('Валовая прибыль', pnl.gross, 'subtotal', null, function(){ drawerFromSales('Валовая прибыль', 'Выручка − себестоимость', sales); }, pnl.grossPct);
+
+  html += '<div class="stmt-group">';
+  opexLines.forEach(function(l){
+    var val = pnl[l.key];
+    html += row(l.label, -val, 'sub', null, (function(key,label){ return function(){
+      var ops = expOps.filter(function(o){ return catPnl(o.category)===key; });
+      drawerFromOps(label, 'Операции за '+periodLabel(PERIOD), ops, val);
+    };})(l.key, l.label));
+  });
+  html += '</div>';
+  html += row('Операционные расходы', -pnl.opex, '', null, function(){
+    var ops = expOps.filter(function(o){ return ['marketing','salaries','rent','logistics','bank','other'].indexOf(catPnl(o.category))>=0; });
+    drawerFromOps('Операционные расходы', 'Все операционные расходы за '+periodLabel(PERIOD), ops, pnl.opex);
+  });
+  html += row('Операционная прибыль', pnl.operating, 'subtotal', null, function(){}, pnl.operatingPct);
+
+  html += row('Налоги и проценты по кредитам', -pnl.below, '', null, function(){
+    var ops = expOps.filter(function(o){ return catPnl(o.category)==='below'; });
+    drawerFromOps('Налоги и проценты', 'Операции за '+periodLabel(PERIOD), ops, pnl.below);
+  });
+  html += row('Чистая прибыль', pnl.net, 'total', null, function(){}, pnl.netPct);
+  html += '</div>';
+
+  var delta = pnl.net - prevPnl.net;
+  var deltaTxt = prevPnl.net!=null ? ((delta>=0?'▲ ':'▼ ')+Math.round(Math.abs(delta)/Math.max(1,Math.abs(prevPnl.net))*100)+'% к пред. периоду ('+fmtMoney(prevPnl.net)+')') : '';
+
+  document.getElementById('pnlBody').innerHTML =
+    '<div class="block-hint" style="margin-bottom:12px;">Чистая прибыль за '+esc(periodLabel(PERIOD))+': <b class="num">'+fmtMoney(pnl.net)+'</b>'+(deltaTxt?' · '+deltaTxt:'')+'</div>'+
+    html;
+  document.querySelectorAll('[data-ract]').forEach(function(el){
+    el.addEventListener('click', function(){ actions[+el.getAttribute('data-ract')](); });
+  });
+}
+
+/* =====================================================================
+   ДДС — ДВИЖЕНИЕ ДЕНЕГ
+   ===================================================================== */
+function renderDdcPage(root){
+  root.innerHTML = '<div id="periodBar"></div><div id="ddcBody"></div>';
+  renderPeriodBar(document.getElementById('periodBar'), function(){ renderDdcPage(document.getElementById('content')); });
+  var r = periodRange(PERIOD), fromIso = toISO(r.from), toIso2 = toISO(r.to);
+  var cf = cashFlowForRange(fromIso, toIso2);
+  var byCat = cashByCategory(fromIso, toIso2);
+  var actions = [];
+  function row(label, value, cls, onClick, colorPos){
+    actions.push(onClick);
+    return '<div class="stmt-row'+(cls?(' '+cls):'')+'" data-dact="'+(actions.length-1)+'">'+
+      '<div class="stmt-label">'+esc(label)+'</div>'+
+      '<div class="stmt-value" style="'+(colorPos!=null?('color:'+(colorPos?'var(--success-text)':'var(--ink)')):'')+'">'+fmtMoney(value)+'</div>'+
+    '</div>';
+  }
+  var html = '<div class="stmt">';
+  html += row('Остаток на начало периода', cf.openingBal, '', function(){});
+  html += row('Поступления', cf.inc, '', function(){ drawerFromOps('Поступления', 'Приходные операции за '+periodLabel(PERIOD), cf.incomeOps, cf.inc); }, true);
+  html += row('Списания', -cf.exp, '', function(){ drawerFromOps('Списания', 'Расходные операции за '+periodLabel(PERIOD), cf.expenseOps, cf.exp); }, false);
+  html += row('Чистый денежный поток', cf.net, 'subtotal', function(){});
+  html += row('Остаток на конец периода', cf.closingBal, 'total', function(){});
+  html += '</div>';
+
+  document.getElementById('ddcBody').innerHTML = html +
+    '<div class="section-title"><h2>Детализация по категориям</h2><div class="hint">'+esc(periodLabel(PERIOD))+'</div></div>'+
+    '<div class="table-wrap"><table><thead><tr><th>Категория</th><th>Тип</th><th style="text-align:right">Сумма</th></tr></thead><tbody id="ddcCatTbody"></tbody></table></div>';
+  document.querySelectorAll('[data-dact]').forEach(function(el){ el.addEventListener('click', function(){ actions[+el.getAttribute('data-dact')](); }); });
+
+  var tb = document.getElementById('ddcCatTbody');
+  tb.innerHTML = byCat.length ? byCat.map(function(c){
+    return '<tr data-catrow="'+c.id+'" data-cattype="'+c.type+'" style="cursor:pointer">'+
+      '<td>'+esc(c.name)+'</td>'+
+      '<td>'+(c.type==='income'?'<span class="pill pill-good"><span class="pill-dot"></span>приход</span>':'<span class="pill pill-muted"><span class="pill-dot"></span>расход</span>')+'</td>'+
+      '<td class="amount '+c.type+'">'+(c.type==='income'?'+':'−')+fmtMoney(c.amount).replace('−','')+'</td>'+
+    '</tr>';
+  }).join('') : '<tr><td colspan="3"><div class="empty">Нет операций за период</div></td></tr>';
+  tb.querySelectorAll('[data-catrow]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var catId = el.getAttribute('data-catrow'), type = el.getAttribute('data-cattype');
+      drawerFromOps(catName(catId)+' — '+periodLabel(PERIOD), 'Операции за период', opsInRange(fromIso,toIso2,type).filter(function(o){return o.category===catId;}));
+    });
+  });
+}
+
+/* =====================================================================
+   ОПЕРАЦИИ — основное место ввода (ДДС)
+   ===================================================================== */
+var opsFilter = { q:'', type:'', category:'', account:'', counterparty:'', period:'all' };
+function allCounterparties(){
+  var set = {};
+  STATE.operations.forEach(function(o){ if(o.counterparty) set[o.counterparty]=1; });
+  return Object.keys(set).sort();
+}
 function filteredOperations(){
   var today = todayDate();
-  var periodFrom = null;
-  if(opsFilter.period==='month') periodFrom = toISO(startOfMonth(today));
-  else if(opsFilter.period==='90d') periodFrom = toISO(addDays(today,-90));
+  var periodFrom = null, periodTo = null;
+  if(opsFilter.period==='month'){ periodFrom = toISO(startOfMonth(today)); }
+  else if(opsFilter.period==='quarter'){ var qm=Math.floor(today.getMonth()/3)*3; periodFrom = toISO(new Date(today.getFullYear(),qm,1)); }
+  else if(opsFilter.period==='year'){ periodFrom = toISO(new Date(today.getFullYear(),0,1)); }
+  else if(opsFilter.period==='90d'){ periodFrom = toISO(addDays(today,-90)); }
   var q = opsFilter.q.trim().toLowerCase();
   return STATE.operations.filter(function(o){
     if(opsFilter.type && o.type!==opsFilter.type) return false;
     if(opsFilter.category && o.category!==opsFilter.category) return false;
     if(opsFilter.account && o.account!==opsFilter.account) return false;
+    if(opsFilter.counterparty && o.counterparty!==opsFilter.counterparty) return false;
     if(periodFrom && o.date < periodFrom) return false;
+    if(periodTo && o.date > periodTo) return false;
     if(q && (o.counterparty+' '+o.comment).toLowerCase().indexOf(q)===-1) return false;
     return true;
   }).sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
@@ -1624,13 +2236,15 @@ function filteredOperations(){
 function renderOperations(root){
   var catOpts = '<option value="">Все категории</option>' + CATEGORIES.map(function(c){return '<option value="'+c.id+'"'+(opsFilter.category===c.id?' selected':'')+'>'+esc(c.name)+'</option>';}).join('');
   var accOpts = '<option value="">Все счета</option>' + ACCOUNTS.map(function(a){return '<option value="'+a.id+'"'+(opsFilter.account===a.id?' selected':'')+'>'+esc(a.name)+'</option>';}).join('');
+  var cpOpts = '<option value="">Все контрагенты</option>' + allCounterparties().map(function(c){return '<option value="'+esc(c)+'"'+(opsFilter.counterparty===c?' selected':'')+'>'+esc(c)+'</option>';}).join('');
   root.innerHTML =
     '<div class="filters-row">'+
-      '<input type="search" id="opQ" placeholder="Поиск по контрагенту / комментарию" value="'+esc(opsFilter.q)+'" style="min-width:220px;">'+
+      '<input type="search" id="opQ" placeholder="Поиск по контрагенту / комментарию" value="'+esc(opsFilter.q)+'" style="min-width:200px;">'+
       '<select id="opType"><option value="">Приход и расход</option><option value="income"'+(opsFilter.type==='income'?' selected':'')+'>Только приход</option><option value="expense"'+(opsFilter.type==='expense'?' selected':'')+'>Только расход</option></select>'+
       '<select id="opCat">'+catOpts+'</select>'+
       '<select id="opAcc">'+accOpts+'</select>'+
-      '<select id="opPeriod"><option value="all">Весь период</option><option value="month"'+(opsFilter.period==='month'?' selected':'')+'>Текущий месяц</option><option value="90d"'+(opsFilter.period==='90d'?' selected':'')+'>Последние 90 дней</option></select>'+
+      '<select id="opCp">'+cpOpts+'</select>'+
+      '<select id="opPeriod"><option value="all">Весь период</option><option value="month"'+(opsFilter.period==='month'?' selected':'')+'>Текущий месяц</option><option value="quarter"'+(opsFilter.period==='quarter'?' selected':'')+'>Текущий квартал</option><option value="year"'+(opsFilter.period==='year'?' selected':'')+'>Текущий год</option><option value="90d"'+(opsFilter.period==='90d'?' selected':'')+'>Последние 90 дней</option></select>'+
       '<div class="spacer"></div>'+
       '<div class="tag num" id="opCount"></div>'+
     '</div>'+
@@ -1645,8 +2259,8 @@ function renderOperations(root){
     if(!list.length){ tb.innerHTML = '<tr><td colspan="7"><div class="empty">Ничего не найдено под текущие фильтры</div></td></tr>'; return; }
     tb.innerHTML = list.map(function(o){
       var flags = [];
-      if(o.categoryGuessed) flags.push('<span class="pill pill-warn" title="Категория определена автоматически, не проверена"><span class="pill-dot"></span>?</span>');
-      if(!o.counterparty || !o.account){ flags.push('<span class="pill pill-bad" title="Не хватает данных"><span class="pill-dot"></span>!</span>'); }
+      if(o.categoryGuessed) flags.push('<span class="pill pill-warn" title="Категория не определена — выберите вручную"><span class="pill-dot"></span>?</span>');
+      if(!o.counterparty || !o.account) flags.push('<span class="pill pill-bad" title="Не хватает данных"><span class="pill-dot"></span>!</span>');
       return '<tr data-op="'+o.id+'" style="cursor:pointer">'+
         '<td class="num">'+fmtDateShort(o.date)+'</td>'+
         '<td>'+(o.type==='income'?'<span class="pill pill-good"><span class="pill-dot"></span>приход</span>':'<span class="pill pill-muted"><span class="pill-dot"></span>расход</span>')+'</td>'+
@@ -1664,17 +2278,141 @@ function renderOperations(root){
       });
     });
   }
-  ['opQ','opType','opCat','opAcc','opPeriod'].forEach(function(id){
+  ['opQ','opType','opCat','opAcc','opCp','opPeriod'].forEach(function(id){
     document.getElementById(id).addEventListener('input', function(){
       opsFilter.q = document.getElementById('opQ').value;
       opsFilter.type = document.getElementById('opType').value;
       opsFilter.category = document.getElementById('opCat').value;
       opsFilter.account = document.getElementById('opAcc').value;
+      opsFilter.counterparty = document.getElementById('opCp').value;
       opsFilter.period = document.getElementById('opPeriod').value;
       refresh();
     });
   });
   refresh();
+}
+
+/* =====================================================================
+   ПРОДАЖИ — выручка P&L признаётся здесь (передача товара клиенту)
+   ===================================================================== */
+function renderSalesPage(root){
+  root.innerHTML = '<div id="periodBar"></div><div id="salesBody"></div>';
+  renderPeriodBar(document.getElementById('periodBar'), function(){ renderSalesPage(document.getElementById('content')); });
+  var r = periodRange(PERIOD), fromIso = toISO(r.from), toIso2 = toISO(r.to);
+  var sales = salesInRange(fromIso, toIso2).sort(function(a,b){ return a.date<b.date?1:-1; });
+  var totalRevenue = sumBy(sales,'price'), totalCogs = sumBy(sales,'cogs');
+
+  document.getElementById('salesBody').innerHTML =
+    '<div class="filters-row"><div class="tag num">'+sales.length+' продаж · выручка '+fmtMoney(totalRevenue)+' · вал. прибыль '+fmtMoney(totalRevenue-totalCogs)+'</div><div class="spacer"></div>'+
+      '<button class="btn btn-primary" id="addSaleBtn">'+ICONS.plus+' Оформить продажу</button></div>'+
+    '<div class="table-wrap"><table><thead><tr>'+
+      '<th>Дата</th><th>Клиент</th><th>Товар</th><th style="text-align:right">Кол-во</th><th style="text-align:right">Выручка</th><th style="text-align:right">Себестоимость</th><th style="text-align:right">Вал. прибыль</th>'+
+    '</tr></thead><tbody id="salesTbody"></tbody></table></div>';
+  document.getElementById('addSaleBtn').addEventListener('click', openAddSaleModal);
+  var tb = document.getElementById('salesTbody');
+  tb.innerHTML = sales.length ? sales.map(function(s){
+    var gp = s.price-s.cogs;
+    return '<tr data-sale="'+s.id+'" style="cursor:pointer">'+
+      '<td class="num">'+fmtDateShort(s.date)+'</td>'+
+      '<td>'+esc(s.counterparty||'—')+'</td>'+
+      '<td>'+esc(s.productName)+'</td>'+
+      '<td class="amount">'+s.qty+'</td>'+
+      '<td class="amount income">'+fmtMoney(s.price)+'</td>'+
+      '<td class="amount">'+fmtMoney(s.cogs)+'</td>'+
+      '<td class="amount" style="color:'+(gp>=0?'var(--success-text)':'var(--critical)')+'">'+fmtMoney(gp)+'</td>'+
+    '</tr>';
+  }).join('') : '<tr><td colspan="7"><div class="empty">Продаж за период нет</div></td></tr>';
+  tb.querySelectorAll('[data-sale]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var s = STATE.sales.find(function(x){return x.id===el.getAttribute('data-sale');});
+      if(s) openEditSaleModal(s);
+    });
+  });
+}
+
+/* =====================================================================
+   ТОВАРЫ — остаток и средняя себестоимость
+   ===================================================================== */
+function renderGoodsPage(root){
+  root.innerHTML = '<div id="periodBar"></div><div id="goodsBody"></div>';
+  renderPeriodBar(document.getElementById('periodBar'), function(){ renderGoodsPage(document.getElementById('content')); });
+  var r = periodRange(PERIOD), fromIso = toISO(r.from), toIso2 = toISO(r.to);
+
+  document.getElementById('goodsBody').innerHTML =
+    '<div class="filters-row"><div class="tag num">Остаток на складе: '+fmtMoney(stockValueNow())+'</div><div class="spacer"></div>'+
+      '<button class="btn btn-primary" id="addStockBtn">'+ICONS.plus+' Приход товара</button></div>'+
+    '<div class="table-wrap"><table><thead><tr>'+
+      '<th>Товар</th><th style="text-align:right">Остаток, шт</th><th style="text-align:right">Себестоимость/шт</th><th style="text-align:right">Стоимость остатка</th>'+
+      '<th style="text-align:right">Приход за период</th><th style="text-align:right">Продано за период</th><th style="text-align:right">Выручка за период</th><th style="text-align:right">Вал. прибыль</th>'+
+    '</tr></thead><tbody id="goodsTbody"></tbody></table></div>';
+  document.getElementById('addStockBtn').addEventListener('click', openAddStockModal);
+
+  var tb = document.getElementById('goodsTbody');
+  var products = STATE.products.slice().sort(function(a,b){ return b.qty*b.avgCost - a.qty*a.avgCost; });
+  if(!products.length){ tb.innerHTML = '<tr><td colspan="8"><div class="empty">Товаров пока нет — добавьте первый приход</div></td></tr>'; return; }
+  tb.innerHTML = products.map(function(p){
+    var receivedQty = sumBy(receiptsInRange(fromIso,toIso2).filter(function(x){return x.productId===p.id;}), 'qty');
+    var soldList = salesInRange(fromIso,toIso2).filter(function(s){return s.productId===p.id;});
+    var soldQty = sumBy(soldList,'qty'), rev = sumBy(soldList,'price'), gp = rev - sumBy(soldList,'cogs');
+    return '<tr data-prod="'+p.id+'" style="cursor:pointer">'+
+      '<td><b>'+esc(p.name)+'</b></td>'+
+      '<td class="amount'+(p.qty<0?' expense':'')+'">'+p.qty+'</td>'+
+      '<td class="amount">'+fmtMoney(p.avgCost)+'</td>'+
+      '<td class="amount">'+fmtMoney(p.qty*p.avgCost)+'</td>'+
+      '<td class="amount">'+(receivedQty? '+'+receivedQty : '—')+'</td>'+
+      '<td class="amount">'+(soldQty? soldQty : '—')+'</td>'+
+      '<td class="amount income">'+(rev? fmtMoney(rev) : '—')+'</td>'+
+      '<td class="amount" style="color:'+(gp>=0?'var(--success-text)':'var(--critical)')+'">'+(soldQty? fmtMoney(gp) : '—')+'</td>'+
+    '</tr>';
+  }).join('');
+  tb.querySelectorAll('[data-prod]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var p = findProduct(el.getAttribute('data-prod'));
+      var soldList = salesInRange(fromIso,toIso2).filter(function(s){return s.productId===p.id;});
+      drawerFromSales(p.name+' — продажи за период', 'Остаток '+p.qty+' шт · себестоимость '+fmtMoney(p.avgCost)+'/шт', soldList);
+    });
+  });
+}
+
+/* =====================================================================
+   ДЕБИТОРКА / КРЕДИТОРКА — сводка по контрагентам (те же записи, что в календаре)
+   ===================================================================== */
+function renderDebtPage(root){
+  var recv = STATE.payments.filter(function(p){return p.type==='income' && p.status!=='paid';});
+  var pay = STATE.payments.filter(function(p){return p.type==='expense' && p.status!=='paid';});
+  function groupByParty(list){
+    var map = {};
+    list.forEach(function(p){ if(!map[p.party]) map[p.party]={party:p.party, amount:0, items:[], overdue:false}; map[p.party].amount+=p.amount; map[p.party].items.push(p); if(effectiveStatus(p)==='overdue') map[p.party].overdue=true; });
+    return Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return b.amount-a.amount;});
+  }
+  var recvG = groupByParty(recv), payG = groupByParty(pay);
+  function tableHtml(groups, type){
+    if(!groups.length) return '<div class="empty">Пусто</div>';
+    return '<div class="table-wrap"><table><thead><tr><th>Контрагент</th><th style="text-align:right">Сумма</th><th>Статус</th></tr></thead><tbody>'+
+      groups.map(function(g){
+        return '<tr data-grp="'+esc(g.party)+'" data-type="'+type+'" style="cursor:pointer">'+
+          '<td>'+esc(g.party)+'</td>'+
+          '<td class="amount '+type+'">'+fmtMoney(g.amount)+'</td>'+
+          '<td>'+(g.overdue?'<span class="pill pill-bad"><span class="pill-dot"></span>есть просрочка</span>':'<span class="pill pill-warn"><span class="pill-dot"></span>ожидает</span>')+'</td>'+
+        '</tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+  root.innerHTML =
+    '<div class="grid-kpi" style="grid-template-columns:1fr 1fr;margin-bottom:24px;">'+
+      kpiTileHtml({label:'Всего нам должны', value: sumBy(recv,'amount'), sub:'Дебиторская задолженность'})+
+      kpiTileHtml({label:'Всего должны мы', value: sumBy(pay,'amount'), sub:'Кредиторская задолженность'})+
+    '</div>'+
+    '<div class="block-title"><h2>Нам должны (дебиторка)</h2></div>'+tableHtml(recvG,'income')+
+    '<div class="block-title"><h2>Мы должны (кредиторка)</h2></div>'+tableHtml(payG,'expense');
+  // KPI-плитки здесь не кликабельны (сводные) — уберём курсор/обработчик по умолчанию не вешаем, т.к. mountKpis не вызывали
+  root.querySelectorAll('.kpi').forEach(function(el){ el.style.cursor='default'; });
+  root.querySelectorAll('[data-grp]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var party = el.getAttribute('data-grp'), type = el.getAttribute('data-type');
+      var list = STATE.payments.filter(function(p){ return p.party===party && p.type===type && p.status!=='paid'; });
+      drawerFromPayments((type==='income'?'Нам должна':'Мы должны')+' — '+party, 'Открытые записи', list);
+    });
+  });
 }
 
 /* =====================================================================
@@ -1686,10 +2424,10 @@ function renderCalendar(root){
     '<div class="filters-row">'+
       '<select id="calF"><option value="all">Все платежи</option><option value="income">Дебиторка (нам должны)</option><option value="expense">Кредиторка (мы должны)</option><option value="overdue">Просроченные</option></select>'+
       '<div class="spacer"></div>'+
-      '<button class="btn btn-primary" id="addPayBtn">'+ICONS.plus+' Добавить платёж</button>'+
+      '<button class="btn btn-primary" id="addPayBtn">'+ICONS.plus+' Добавить запись</button>'+
     '</div>'+
     '<div class="table-wrap"><table><thead><tr>'+
-      '<th>Кому / от кого</th><th style="text-align:right">Сумма</th><th>Дата</th><th>Назначение</th><th>Статус</th><th></th>'+
+      '<th>Кому / от кого</th><th style="text-align:right">Сумма</th><th>Срок</th><th>Назначение</th><th>Статус</th><th></th>'+
     '</tr></thead><tbody id="calTbody"></tbody></table></div>';
   document.getElementById('addPayBtn').addEventListener('click', openAddPaymentModal);
   function refresh(){
@@ -1700,7 +2438,7 @@ function renderCalendar(root){
       return true;
     }).sort(function(a,b){ return a.dueDate < b.dueDate ? -1 : 1; });
     var tb = document.getElementById('calTbody');
-    if(!list.length){ tb.innerHTML = '<tr><td colspan="6"><div class="empty">Платежей не найдено</div></td></tr>'; return; }
+    if(!list.length){ tb.innerHTML = '<tr><td colspan="6"><div class="empty">Записей не найдено</div></td></tr>'; return; }
     tb.innerHTML = list.map(function(p){
       var st = effectiveStatus(p);
       var pillClass = st==='paid'?'pill-good':st==='overdue'?'pill-bad':'pill-warn';
@@ -1739,7 +2477,7 @@ function renderCalendar(root){
 function renderReview(root){
   var issues = findReviewIssues();
   var dupCount = issues.duplicates.reduce(function(s,g){return s+g.length;},0);
-  if(!dupCount && !issues.unknownCategory.length && !issues.incomplete.length){
+  if(!dupCount && !issues.unknownCategory.length && !issues.incomplete.length && !issues.orphanRevenue.length){
     root.innerHTML = '<div class="card"><div class="empty">Отлично — операций, требующих проверки, не найдено ✓</div></div>';
     return;
   }
@@ -1750,10 +2488,13 @@ function renderReview(root){
     blocks.push({ title:'Возможные дубли', desc:'Одинаковая дата, сумма и контрагент встречаются больше одного раза', count:dupCount, rows:rows });
   }
   if(issues.unknownCategory.length){
-    blocks.push({ title:'Неизвестная категория', desc:'AI не смог уверенно определить категорию — проверьте и поправьте', count:issues.unknownCategory.length, rows: issues.unknownCategory.map(opRowHtml) });
+    blocks.push({ title:'Не определена категория', desc:'AI не смог уверенно определить категорию — проверьте и поправьте вручную', count:issues.unknownCategory.length, rows: issues.unknownCategory.map(opRowHtml) });
   }
   if(issues.incomplete.length){
     blocks.push({ title:'Неполные операции', desc:'Не указан контрагент, счёт или сумма', count:issues.incomplete.length, rows: issues.incomplete.map(opRowHtml) });
+  }
+  if(issues.orphanRevenue.length){
+    blocks.push({ title:'Приход без оформленной продажи', desc:'Похоже на оплату от клиента, но нет соответствующей записи в «Продажах» — эти деньги не попадут в Выручку P&L, пока продажа не оформлена', count:issues.orphanRevenue.length, rows: issues.orphanRevenue.map(opRowHtml) });
   }
   root.innerHTML = blocks.map(function(b,i){
     return '<div class="card review-card" style="margin-bottom:14px;">'+
@@ -1776,7 +2517,7 @@ function boot(){
   seedIfEmpty();
   renderShell();
   route();
-  window.addEventListener('resize', debounce(function(){ if(STATE.route==='dashboard') route(); }, 200));
+  window.addEventListener('resize', debounce(function(){ route(); }, 200));
   document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeModal(); closeDrawer(); } });
 }
 function debounce(fn, ms){ var t; return function(){ clearTimeout(t); var a=arguments; t=setTimeout(function(){ fn.apply(null,a); }, ms); }; }
